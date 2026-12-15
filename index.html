@@ -153,10 +153,23 @@ header.top nav a{position:relative}header.top nav a:after{content:"";position:ab
 
 /* about */
 .about{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;padding:16vh 4vw;border-top:1px solid var(--line);align-items:center}
-.port{aspect-ratio:4/5;background:var(--ink);position:relative;overflow:hidden;display:grid;place-items:center}
-.port .ring{position:absolute;width:140%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#ff5a1f,#ffb347,#c46bff,#6b4cff,#ff5a1f);filter:blur(40px);opacity:.75;animation:rot 16s linear infinite}
+.port{aspect-ratio:4/5;background:var(--ink);position:relative;overflow:hidden;perspective:1300px;--tx:0;--ty:0;cursor:crosshair}
+.port .ring{position:absolute;left:-20%;top:-10%;width:140%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#ff5a1f,#ffb347,#c46bff,#6b4cff,#ff5a1f);filter:blur(60px);opacity:.35;animation:rot 16s linear infinite}
 @keyframes rot{to{transform:rotate(1turn)}}
-.port .ini{position:relative;font:400 clamp(150px,18vw,300px)/1 'Instrument Serif',serif;color:var(--paper);letter-spacing:-.06em;mix-blend-mode:overlay}
+.layers{position:absolute;left:13%;right:13%;top:29%;bottom:27%;transform-style:preserve-3d;transform:rotateX(calc(58deg + var(--ty)*10deg)) rotateZ(calc(-38deg + var(--tx)*14deg));transition:transform .25s ease-out;--gap:clamp(18px,calc(62px - var(--y,0)*44px),110px)}
+.layer{position:absolute;inset:0;border-radius:10px;transform:translateZ(calc(var(--i)*var(--gap)));transition:transform .2s linear;border:1px solid #ffffff22;box-shadow:0 30px 60px #0008;overflow:hidden}
+.lt{position:absolute;right:10px;top:8px;font-size:9.5px;color:#ffffffaa}
+.l0{background:#15141a}.l0 pre{margin:30px 0 0 16px;font:500 clamp(8px,.85vw,12px)/1.7 'JetBrains Mono',monospace;color:#cfc8ba;white-space:pre}
+.l0 b{color:#c46bff;font-weight:500}.l0 i{color:#ffb347;font-style:normal}.l0 u{color:#7ee0a8;text-decoration:none}
+.l1{background:#f1ede40d;backdrop-filter:blur(2px);border:1px dashed #ffffff55}
+.l1 i{position:absolute;border:1px solid #ffffff66;border-radius:4px}
+.w1{left:8%;right:8%;top:12%;height:8%}.w2{left:8%;width:54%;top:28%;height:34%}.w3{left:66%;right:8%;top:28%;height:34%}.w4{left:8%;width:40%;top:70%;height:16%}.w5{left:52%;right:8%;top:70%;height:16%}
+.l2{background:#f1ede4}.l2 .lt{color:#0f0e0c88}
+.l2 i{position:absolute;border-radius:6px}.d1{left:8%;right:8%;top:12%;height:8%;background:#0f0e0c}.d2{left:8%;width:54%;top:28%;height:34%;background:var(--aur)}.d3{left:66%;right:8%;top:28%;height:58%;background:#ff5a1f}
+.l3{background:linear-gradient(160deg,#1a1815,#0f0e0c);border-color:#ffb34766;box-shadow:0 0 0 1px #ffb34733,0 40px 80px #000a,0 0 60px #ff5a1f33}
+.mini{position:absolute;inset:16% 10% 10%;display:flex;flex-direction:column;justify-content:center;color:var(--paper)}
+.mini b{font:400 clamp(20px,2.6vw,38px)/1 'Instrument Serif',serif}.mini em{font:400 clamp(20px,2.6vw,38px)/1.05 'Instrument Serif',serif;background:var(--aur);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mini span{margin-top:14px;align-self:flex-start;background:var(--aur);color:var(--ink);font-size:clamp(8px,.8vw,11px);font-weight:600;padding:6px 12px;border-radius:99px}
 .port .tag{position:absolute;left:20px;bottom:18px;right:20px;display:flex;justify-content:space-between;color:var(--paper)}
 .about p.big{font:400 clamp(30px,3.4vw,52px)/1.12 'Instrument Serif',serif;letter-spacing:-.01em}
 .about p.big em{color:var(--acc)}
@@ -213,6 +226,7 @@ footer a{border-bottom:1px solid #ffffff40}
 @media (prefers-reduced-motion:reduce){
  .rv{opacity:1;transform:none;transition:none}.marq div,.grain:after,.hero h1 .a,.port .ring,.v-orq .t.ai,.v-as .hero8,.dot{animation:none}
  .zw{height:auto}.hero{position:relative}.hero h1{transform:none}.hero .fill{display:none}
+ .layers{--gap:56px}
  .tun{height:auto}.stage{position:static;height:auto;perspective:none;overflow:visible;padding:0 4vw 10vh}.cam{position:static;transform:none}
  .card,.card:nth-child(n){position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 auto 28px;max-width:980px}.depth,.hint{display:none}
 }
@@ -308,7 +322,20 @@ footer a{border-bottom:1px solid #ffffff40}
 </section>
 
 <section class="about">
- <div class="port rv" aria-hidden="true"><div class="ring"></div><span class="ini">EL</span><div class="tag mono"><span>Erwann Laplante</span><span>Var, 83</span></div></div>
+ <div class="port pz rv" aria-hidden="true"><div class="ring"></div>
+  <div class="layers">
+   <div class="layer l0" style="--i:0"><span class="lt mono">01 · Code</span><pre><b>const</b> site = <i>créer</i>({
+  ville: <u>"Var"</u>,
+  objectif: <u>"clients"</u>,
+  rapide: <b>true</b>
+});
+site.<i>automatiser</i>(<u>"devis"</u>);
+site.<i>publier</i>();</pre></div>
+   <div class="layer l1" style="--i:1"><span class="lt mono">02 · Structure</span><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i><i class="w5"></i></div>
+   <div class="layer l2" style="--i:2"><span class="lt mono">03 · Design</span><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+   <div class="layer l3" style="--i:3"><span class="lt mono">04 · En ligne</span><div class="mini"><b>Votre site</b><em>qui travaille</em><span>Demander un devis →</span></div></div>
+  </div>
+  <div class="tag mono"><span>Couche par couche</span><span>Var, 83</span></div></div>
  <div>
   <span class="lbl rv">À propos</span>
   <p class="big rv" style="margin-top:22px">Je m'appelle Erwann. Je construis des <em>produits web</em> depuis des années, et je mets ce savoir-faire au service des entreprises du Var.</p>
@@ -370,6 +397,7 @@ footer a{border-bottom:1px solid #ffffff40}
   const s='Demande de projet · '+(f.ent.value||f.nom.value);
   const b='Bonjour Erwann,\n\nBesoin : '+need+'\n\n'+f.msg.value+'\n\n'+f.nom.value+(f.ent.value?' · '+f.ent.value:'');
   location.href='mailto:erwann.laplante.pro@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)};
+ const pt=document.querySelector('.port');if(pt){pt.addEventListener('pointermove',e=>{const r=pt.getBoundingClientRect();pt.style.setProperty('--tx',((e.clientX-r.left)/r.width-.5).toFixed(3));pt.style.setProperty('--ty',((e.clientY-r.top)/r.height-.5).toFixed(3))});pt.addEventListener('pointerleave',()=>{pt.style.setProperty('--tx',0);pt.style.setProperty('--ty',0)})}
  document.getElementById('mlb').onclick=e=>{e.preventDefault();const m=document.getElementById('ml');m.classList.toggle('show');if(m.classList.contains('show'))m.scrollIntoView({behavior:'smooth',block:'nearest'})};
 })();
 </script>
