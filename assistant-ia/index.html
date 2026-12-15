@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="darkreader-lock">
+<title>Assistant IA pour votre site · répond à vos clients 24 h/24 · Erwann Laplante</title>
+<meta name="description" content="Un assistant IA sur votre site qui répond aux questions de vos clients et note leurs demandes de rendez-vous, de réservation ou de devis, même la nuit. Dès 29 € par mois, pour les TPE du Var.">
+<meta property="og:title" content="Votre site répond à vos clients, même à 23 h">
+<meta property="og:description" content="Assistant IA d'accueil et de prise de rendez-vous pour les sites de TPE. Dès 29 €/mois.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23ff8a3d'%3EIA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:root{--paper:#f1ede4;--ink:#0f0e0c;--mute:#6d675e;--line:#0f0e0c26;--acc:#ff5a1f;--vio:#6b4cff;--aur:linear-gradient(120deg,#ff5a1f 0%,#ff8a3d 30%,#ffb347 52%,#c46bff 78%,#6b4cff 100%)}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lbl{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.w{max-width:1240px;margin:0 auto;padding:0 4vw}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--aur);color:var(--ink);border-radius:99px;padding:18px 30px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px #ff5a1f55}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--paper);box-shadow:none}
+
+header.top{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:#f1ede4d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.sc{border-color:var(--line)}
+header.top .logo{font:400 25px/1 'Instrument Serif',serif}
+header.top nav{display:flex;gap:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:760px){header.top nav a:not(.cta){display:none}}
+header.top nav .cta{padding:8px 14px;border-radius:99px;background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:130px 0 70px;display:grid;align-items:center;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;pointer-events:none}
+.orb.o1{width:44vw;height:44vw;background:#ffb347;left:-12vw;top:-8vw}.orb.o2{width:34vw;height:34vw;background:#c46bff;right:-8vw;bottom:-10vw;opacity:.32}
+.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:center}
+@media (max-width:960px){.hero .w{grid-template-columns:1fr}}
+.hero h1{font:400 clamp(52px,7.4vw,118px)/.92 'Instrument Serif',serif;letter-spacing:-.035em;margin:22px 0 26px}
+.hero h1 em{background:var(--aur);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.hero p.chapo{font-size:20px;max-width:540px;color:#2b2722}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fbf71;margin-right:8px;box-shadow:0 0 0 0 #2fbf7188;animation:pu 2s infinite}@keyframes pu{70%{box-shadow:0 0 0 10px #2fbf7100}}
+
+/* téléphone animé */
+.tel{position:relative;justify-self:center;width:min(360px,86vw);aspect-ratio:9/18.5;border-radius:46px;background:#0f0e0c;padding:12px;box-shadow:0 60px 120px -40px #0f0e0c99,0 0 0 1px #0f0e0c;transform:rotate(-3deg);animation:flotte 7s ease-in-out infinite}
+@keyframes flotte{50%{transform:rotate(-2deg) translateY(-12px)}}
+.ecran{height:100%;border-radius:36px;background:#fbfaf8;overflow:hidden;display:flex;flex-direction:column}
+.ecran .barre{display:flex;justify-content:space-between;padding:12px 24px 6px;font:600 13px/1 system-ui;color:#17140f}
+.ecran .tete{display:flex;gap:10px;align-items:center;padding:10px 16px 12px;background:#4f6b5a;color:#fff}
+.ecran .tete i{width:32px;height:32px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;font-style:normal}
+.ecran .tete b{font:600 14px/1.2 system-ui;display:block}.ecran .tete small{font:12px system-ui;opacity:.85}
+.ecran .fil{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font:14px/1.45 system-ui;overflow:hidden}
+.b{max-width:84%;padding:8px 12px;border-radius:16px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.b.on{opacity:1;transform:none}
+.b.ia{align-self:flex-start;background:#fff;border:1px solid #ebe6dd;border-bottom-left-radius:5px}
+.b.moi{align-self:flex-end;background:#4f6b5a;color:#fff;border-bottom-right-radius:5px}
+.saisie{display:flex;justify-content:space-between;align-items:center;margin:0 10px 12px;padding:8px 8px 8px 14px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #ebe6dd;font:14px system-ui;color:#8a8279}.saisie i{width:30px;height:30px;border-radius:50%;background:#4f6b5a;color:#fff;display:grid;place-items:center;font-style:normal}
+.b.ok{align-self:stretch;max-width:none;background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d;font-size:13px}
+.heure{position:absolute;top:-18px;right:-26px;background:var(--ink);color:var(--paper);border-radius:16px;padding:10px 16px;transform:rotate(4deg);box-shadow:0 20px 40px -18px #0008}
+.heure b{display:block;font:400 34px/1 'Instrument Serif',serif}.heure span{font-size:12px;color:#c9c2b5}
+
+/* sections */
+section.s{padding:16vh 0}
+.s h2{font:400 clamp(40px,5.4vw,84px)/1 'Instrument Serif',serif;letter-spacing:-.03em;margin:18px 0 0;max-width:15ch}
+.s h2 em{font-style:italic}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end;margin-bottom:9vh}.intro p{font-size:19px;color:#2b2722;max-width:520px}
+@media (max-width:860px){.intro{grid-template-columns:1fr}}
+
+.douleur{background:var(--ink);color:var(--paper)}
+.douleur .lbl{color:#a9a294}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff2a}
+.trois div{padding:34px 3vw 0 0}
+.trois b{display:block;font:400 clamp(30px,3vw,44px)/1.05 'Instrument Serif',serif;margin-bottom:12px}
+.trois p{color:#c9c2b5}
+@media (max-width:860px){.trois{grid-template-columns:1fr}.trois div{padding:28px 0}}
+
+/* démo */
+.demo{background:var(--paper)}
+.choix{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.choix{grid-template-columns:1fr}}
+.carte{position:relative;text-align:left;padding:30px 28px 28px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;overflow:hidden}
+.carte:hover,.carte.actif{transform:translateY(-6px);box-shadow:0 30px 60px -30px #0f0e0c66,0 0 0 2px var(--c)}
+.carte .pas{position:absolute;top:24px;right:24px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.carte small{display:block;color:var(--mute);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.carte b{display:block;font:400 34px/1.05 'Instrument Serif',serif;margin:12px 0 10px}
+.carte p{color:#4a443d;font-size:15.5px}
+.carte .q{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}.carte .q span{font-size:13px;padding:5px 10px;border-radius:99px;background:#f4f1eb}
+.carte .go{display:inline-flex;margin-top:22px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid}
+.note-demo{margin-top:26px;color:var(--mute);font-size:15px}.note-demo a{border-bottom:1px solid}
+
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;counter-reset:e}
+@media (max-width:860px){.etapes{grid-template-columns:1fr}}
+.etapes div{border-top:1px solid var(--ink);padding-top:22px}
+.etapes div:before{counter-increment:e;content:"0" counter(e);font:500 12px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--mute)}
+.etapes b{display:block;font:400 32px/1.1 'Instrument Serif',serif;margin:14px 0 10px}
+.etapes p{color:#4a443d}
+pre{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--ink);color:#f1ede4;font:500 12.5px/1.6 'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-all}
+pre .k{color:#ffb347}pre .v{color:#c4a6ff}
+
+/* tarifs */
+.tarifs{background:#e9e3d7}
+.offres{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px}
+@media (max-width:860px){.offres{grid-template-columns:1fr}}
+.offre{padding:38px 34px;border-radius:28px;background:var(--paper);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.offre.pro{background:var(--ink);color:var(--paper)}
+.offre .nom{display:flex;justify-content:space-between;align-items:center}
+.offre .badge{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:var(--aur);color:var(--ink);font-weight:600}
+.offre .prix{font:400 86px/1 'Instrument Serif',serif;letter-spacing:-.03em;margin:22px 0 4px}.offre .prix small{font:400 18px 'Inter Tight',sans-serif;letter-spacing:0;color:var(--mute)}
+.offre.pro .prix small,.offre.pro .sous{color:#a9a294}
+.offre .sous{color:var(--mute);font-size:15px}
+.offre ul{list-style:none;margin:26px 0 30px;display:grid;gap:11px;flex:1}
+.offre li{padding-left:28px;position:relative}.offre li:before{content:"";position:absolute;left:0;top:.62em;width:14px;height:2px;background:var(--acc)}
+.offre .btn{align-self:flex-start}
+.offre.pro .btn.ghost{box-shadow:inset 0 0 0 1px var(--paper)}.offre.pro .btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.mentions-prix{margin-top:28px;color:#4a443d;max-width:860px}
+
+/* technique */
+.tech .grille{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+@media (max-width:960px){.tech .grille{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tech .grille{grid-template-columns:1fr}}
+.tech .grille div{padding:26px 26px 26px 0}
+.tech .grille b{display:block;font-weight:600;margin:10px 0 6px}
+.tech .grille p{color:#4a443d;font-size:15.5px}
+
+/* FAQ */
+.faq details{border-top:1px solid var(--line);padding:24px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:400 clamp(24px,2.4vw,32px)/1.2 'Instrument Serif',serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:300 30px/1 'Inter Tight';transition:transform .3s}.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin-top:14px;max-width:760px;color:#3a352f}
+
+/* contact */
+.contact{background:var(--aur);padding:16vh 0 8vh}
+.contact h2{max-width:13ch}
+.contact .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.contact .btn{background:var(--ink);color:var(--paper)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:14vh;padding-top:22px;border-top:1px solid #0f0e0c40;font-size:13px}
+footer a{border-bottom:1px solid #0f0e0c55}
+</style>
+</head>
+<body>
+<header class="top" id="hd">
+ <a class="logo" href="/">Erwann Laplante</a>
+ <nav aria-label="Navigation"><a href="#demo">Démo</a><a href="#fonctionnement">Fonctionnement</a><a href="#tarifs">Tarifs</a><a href="#questions">Questions</a><a class="cta" href="#contact">Me contacter</a></nav>
+</header>
+
+<main>
+<section class="hero" aria-label="Présentation">
+ <div class="orb o1"></div><div class="orb o2"></div>
+ <div class="w">
+  <div>
+   <span class="mono"><span class="dot"></span>Assistant IA pour les sites de TPE · Var</span>
+   <h1>Votre site répond à vos clients. <em>Même à 23 h.</em></h1>
+   <p class="chapo">Un assistant sur votre site qui répond aux questions (tarifs, horaires, accès…) et note les demandes de rendez-vous, de réservation ou de devis. Vous recevez tout sur votre téléphone, il ne vous reste qu’à confirmer.</p>
+   <div class="actions"><a class="btn" href="#demo">Essayer la démo →</a><a class="btn ghost" href="#tarifs">Dès 29 € / mois</a></div>
+   <div class="meta mono"><span>Répond en quelques secondes</span><span>Sans engagement</span><span>Installé en une ligne</span></div>
+  </div>
+  <div class="tel" aria-hidden="true">
+   <div class="heure"><b>23:12</b><span>vous dormez, lui répond</span></div>
+   <div class="ecran">
+    <div class="barre"><span>23:12</span><span>●●● 5G</span></div>
+    <div class="tete"><i>✦</i><div><b>Claire Morel, sophrologue</b><small>Répond tout de suite, 24 h/24</small></div></div>
+    <div class="fil" id="anim">
+     <div class="b moi">Bonsoir, mon fils de 15 ans stresse beaucoup pour le brevet. Vous prenez les ados ?</div>
+     <div class="b ia">Bonsoir ! Oui, Claire accompagne les 6-17 ans : séance de 45 min à 45 €, ou forfait « examens » de 4 séances à 160 €. Le mercredi est réservé aux enfants et ados. Voulez-vous une demande de rendez-vous ?</div>
+     <div class="b moi">Oui, mercredi après-midi si possible. Sophie Martin, 06 12 34 56 78</div>
+     <div class="b ok">✓ Demande de rendez-vous transmise · mercredi après-midi. Claire vous confirme par SMS.</div>
+    </div>
+    <div class="saisie"><span>Écrivez votre message…</span><i>→</i></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="s douleur" aria-label="Pourquoi">
+ <div class="w">
+  <div class="intro"><div><span class="lbl">Le problème</span><h2 class="rv">Un client qui n’a pas de réponse <em>appelle le suivant.</em></h2></div>
+  <p class="rv">Vous êtes en séance, sur un chantier, en cuisine. Le téléphone sonne dans le vide, les messages s’empilent, et le soir vous rappelez des gens qui ont déjà trouvé ailleurs.</p></div>
+  <div class="trois">
+   <div class="rv"><b>Il répond pendant que vous travaillez</b><p>Tarifs, horaires, accès, déroulé, moyens de paiement : les questions de tous les jours ont leur réponse tout de suite, jour et nuit.</p></div>
+   <div class="rv"><b>Il prend les demandes</b><p>Rendez-vous, réservation de table, devis, rappel : il pose les bonnes questions, récapitule, puis vous transmet une fiche propre avec le nom et le téléphone.</p></div>
+   <div class="rv"><b>Il ne raconte pas n’importe quoi</b><p>Il ne s’appuie que sur votre fiche. S’il ne sait pas, il le dit et vous transmet la question. Il ne confirme jamais un créneau à votre place.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s demo" id="demo" aria-label="Démonstration">
+ <div class="w">
+  <div class="intro"><div><span class="lbl">Démo en direct</span><h2 class="rv">Essayez-le <em>comme un client.</em></h2></div>
+  <p class="rv">Choisissez une entreprise : l’assistant s’ouvre en bas à droite. Posez-lui de vraies questions, essayez de le piéger, demandez un rendez-vous. Les entreprises sont fictives, aucune demande n’est réellement traitée.</p></div>
+  <div class="choix">
+   <button class="carte rv" data-client="demo-sophrologue" style="--c:#4f6b5a"><i class="pas"></i><small>Thérapeute · bien-être</small><b>Claire Morel, sophrologue</b><p>Séances adultes, enfants et ados, tarifs, remboursement mutuelle, prise de rendez-vous.</p><div class="q"><span>C’est remboursé ?</span><span>Mon fils stresse pour le bac</span></div><span class="go">Lancer la démo →</span></button>
+   <button class="carte rv" data-client="demo-plombier" style="--c:#1d4ed8"><i class="pas"></i><small>Artisan du bâtiment</small><b>Durand Plomberie</b><p>Urgences, zone d’intervention, prix « à partir de », demandes de devis et de rappel.</p><div class="q"><span>J’ai une fuite</span><span>Vous venez à Hyères ?</span></div><span class="go">Lancer la démo →</span></button>
+   <button class="carte rv" data-client="demo-restaurant" style="--c:#9a3412"><i class="pas"></i><small>Restaurant</small><b>La Table du Port</b><p>Horaires, menus, allergies, groupes, terrasse, réservation de table.</p><div class="q"><span>Une table pour 4 ce soir</span><span>Du végétarien ?</span></div><span class="go">Lancer la démo →</span></button>
+  </div>
+  <p class="note-demo rv">Et sur un vrai site : <a href="demo/">voir l’assistant installé sur une maquette de site de sophrologue →</a></p>
+ </div>
+</section>
+
+<section class="s" id="fonctionnement" aria-label="Fonctionnement">
+ <div class="w">
+  <div class="intro"><div><span class="lbl">Fonctionnement</span><h2 class="rv">Prêt en <em>quelques jours</em>, sans rien changer à votre site.</h2></div>
+  <p class="rv">Vous n’avez rien de technique à faire. Votre site actuel reste le même : on y ajoute juste l’assistant.</p></div>
+  <div class="etapes">
+   <div class="rv"><b>On remplit votre fiche</b><p>Un appel de 20 minutes : vos prestations et tarifs, vos horaires, les questions qu’on vous pose tout le temps, ce qu’il ne doit jamais promettre.</p></div>
+   <div class="rv"><b>Une ligne sur votre site</b><p>WordPress, Wix, Squarespace ou site sur mesure : je colle une ligne de code, l’assistant apparaît, à vos couleurs.</p>
+<pre>&lt;script src=<span class="v">"…/widget.js"</span>
+  <span class="k">data-client</span>=<span class="v">"votre-entreprise"</span> async&gt;&lt;/script&gt;</pre></div>
+   <div class="rv"><b>Vous recevez les demandes</b><p>Chaque demande arrive en notification sur votre téléphone ou par e-mail, avec le nom, le téléphone et ce que veut le client. Toutes sont aussi rangées dans votre espace en ligne.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s tarifs" id="tarifs" aria-label="Tarifs">
+ <div class="w">
+  <div class="intro"><div><span class="lbl">Tarifs</span><h2 class="rv">Moins cher qu’<em>un seul client</em> perdu par mois.</h2></div>
+  <p class="rv">Sans engagement, résiliable à tout moment. Prix nets, sans frais cachés : l’hébergement et l’IA sont compris.</p></div>
+  <div class="offres">
+   <div class="offre rv">
+    <div class="nom"><span class="lbl">Essentiel</span></div>
+    <div class="prix">29 €<small> / mois</small></div>
+    <p class="sous">Pour répondre et ne plus rater de demandes.</p>
+    <ul>
+     <li>Assistant sur votre site, à vos couleurs</li>
+     <li>Réponses 24 h/24 à partir de votre fiche</li>
+     <li>Demandes de rendez-vous, réservation, devis ou rappel</li>
+     <li>Notification sur votre téléphone + espace en ligne</li>
+     <li>Mise à jour de votre fiche une fois par mois</li>
+     <li>Jusqu’à 300 conversations par mois</li>
+    </ul>
+    <a class="btn ghost" href="mailto:erwann.laplante.pro@gmail.com?subject=Assistant%20IA%20-%20offre%20Essentiel">Choisir Essentiel</a>
+   </div>
+   <div class="offre pro rv">
+    <div class="nom"><span class="lbl" style="color:#a9a294">Pro</span><span class="badge">Le plus choisi</span></div>
+    <div class="prix">49 €<small> / mois</small></div>
+    <p class="sous">Pour les entreprises qui reçoivent beaucoup de demandes.</p>
+    <ul>
+     <li>Tout Essentiel</li>
+     <li>Demandes envoyées aussi par e-mail, prêtes à traiter</li>
+     <li>Mises à jour de la fiche illimitées (nouveaux tarifs, congés…)</li>
+     <li>Bilan mensuel des demandes reçues et conseils pour votre fiche</li>
+     <li>Jusqu’à 1 000 conversations par mois</li>
+     <li>Plusieurs langues pour la clientèle touristique</li>
+    </ul>
+    <a class="btn" href="mailto:erwann.laplante.pro@gmail.com?subject=Assistant%20IA%20-%20offre%20Pro">Choisir Pro →</a>
+   </div>
+  </div>
+  <p class="mentions-prix rv">Mise en place offerte si je crée votre site, 90 € pour l’ajouter à un site existant. Besoin d’un lien avec votre agenda en ligne, votre logiciel de caisse ou votre CRM ? C’est possible, sur devis.</p>
+ </div>
+</section>
+
+<section class="s tech" aria-label="Technique">
+ <div class="w">
+  <div class="intro"><div><span class="lbl">Sous le capot</span><h2 class="rv">Une vraie IA, <em>bien tenue en laisse.</em></h2></div>
+  <p class="rv">Développé et hébergé par moi, en production. Le code tourne sur l’infrastructure mondiale de Cloudflare et s’appuie sur Claude, le modèle d’IA d’Anthropic.</p></div>
+  <div class="grille">
+   <div class="rv"><span class="mono">Modèle</span><b>Claude (Anthropic)</b><p>Comprend les questions mal tournées et les fautes de frappe, et répond dans la langue du client.</p></div>
+   <div class="rv"><span class="mono">Garde-fous</span><b>Votre fiche, rien d’autre</b><p>Consignes strictes : pas de prix inventé, pas de créneau confirmé à votre place, refus poli des sujets hors de votre activité.</p></div>
+   <div class="rv"><span class="mono">Sécurité</span><b>Clé jamais exposée</b><p>L’IA est appelée depuis le serveur. L’assistant ne fonctionne que sur votre site, avec une limite anti-abus par visiteur.</p></div>
+   <div class="rv"><span class="mono">Données</span><b>Effacées après 90 jours</b><p>Les demandes sont conservées 90 jours puis supprimées automatiquement. Elles ne servent pas à entraîner l’IA et ne sont jamais revendues.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s faq" id="questions" aria-label="Questions fréquentes">
+ <div class="w">
+  <span class="lbl">Questions</span><h2 class="rv" style="margin-bottom:7vh">Ce qu’on me <em>demande souvent.</em></h2>
+  <details><summary>Est-ce qu’il prend vraiment les rendez-vous ?</summary><p>Il note la demande complète (qui, quoi, quand, comment joindre la personne) et vous la transmet tout de suite. C’est vous qui confirmez, par SMS ou par téléphone : vous gardez la main sur votre planning et rien n’est réservé sans vous. Un lien direct avec votre agenda en ligne (Google Agenda, Planity, Doctolib…) est possible sur devis.</p></details>
+  <details><summary>Et s’il ne connaît pas la réponse ?</summary><p>Il le dit simplement, propose de vous transmettre la question ou donne votre numéro. Il est réglé pour ne jamais inventer un tarif, un horaire ou un service.</p></details>
+  <details><summary>Ça marche avec mon site actuel ?</summary><p>Oui, avec la plupart des sites : WordPress, Wix, Squarespace, Webflow, Shopify ou site sur mesure. Il suffit de pouvoir ajouter une ligne de code, et je m’en occupe.</p></details>
+  <details><summary>Mes clients vont-ils comprendre que c’est une IA ?</summary><p>Oui, c’est indiqué clairement, et c’est mieux ainsi : les gens apprécient une réponse immédiate et honnête. L’assistant se présente comme « l’assistant de » votre entreprise.</p></details>
+  <details><summary>Que se passe-t-il au-delà du nombre de conversations ?</summary><p>L’assistant continue de fonctionner. Si le dépassement se répète, je vous propose l’offre au-dessus, jamais de facture surprise.</p></details>
+  <details><summary>Et le RGPD ?</summary><p>L’assistant ne dépose aucun cookie. Les demandes sont stockées de façon sécurisée et effacées au bout de 90 jours. Une mention claire est affichée sous l’assistant, et je vous fournis le paragraphe à ajouter à vos mentions légales.</p></details>
+ </div>
+</section>
+
+<section class="contact" id="contact" aria-label="Contact">
+ <div class="w">
+  <span class="lbl" style="color:#0f0e0c">Contact</span>
+  <h2 class="serif" style="font-size:clamp(46px,6.4vw,104px);line-height:.98;letter-spacing:-.03em;margin-top:18px">On l’essaie sur <em>votre</em> site ?</h2>
+  <p style="font-size:19px;max-width:620px;margin-top:22px">Envoyez-moi l’adresse de votre site : je vous prépare une démo avec vos vraies informations, gratuitement et sans engagement.</p>
+  <div class="actions"><a class="btn" href="mailto:erwann.laplante.pro@gmail.com?subject=D%C3%A9mo%20assistant%20IA%20pour%20mon%20site">erwann.laplante.pro@gmail.com</a><a class="btn ghost" href="tel:+33695524099">06 95 52 40 99</a></div>
+  <footer><span>© 2026 Erwann Laplante · Développeur web freelance · La Valette-du-Var</span><span><a href="/">Tous mes services</a></span></footer>
+ </div>
+</section>
+</main>
+
+<script src="https://accueil-ia.erwannl.workers.dev/widget.js" async></script>
+<script>
+(function(){
+ var hd=document.getElementById('hd');
+ addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>20)},{passive:true});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+ // conversation animée du téléphone
+ var bs=[].slice.call(document.querySelectorAll('#anim .b')),i=0;
+ function suite(){if(i<bs.length){bs[i++].classList.add('on');setTimeout(suite,i===1?900:1700)}else setTimeout(function(){bs.forEach(function(b){b.classList.remove('on')});i=0;setTimeout(suite,800)},6000)}
+ setTimeout(suite,700);
+ // démos
+ var cartes=[].slice.call(document.querySelectorAll('.carte[data-client]'));
+ cartes.forEach(function(c){c.addEventListener('click',function(){
+  cartes.forEach(function(x){x.classList.toggle('actif',x===c)});
+  var go=function(){window.AccueilIA.demarrer(c.dataset.client,{ouvert:true,label:'Une question ?'})};
+  if(window.AccueilIA)go();else{var t=setInterval(function(){if(window.AccueilIA){clearInterval(t);go()}},100)}
+ })});
+})();
+</script>
+</body>
+</html>
