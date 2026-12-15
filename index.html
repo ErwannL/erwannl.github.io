@@ -138,6 +138,11 @@ header.top nav a{position:relative}header.top nav a:after{content:"";position:ab
 @keyframes hop{50%{transform:translateY(-8px)}}
 .v-as .ttl{position:absolute;left:0;right:0;top:12%;text-align:center;font:500 clamp(14px,1.6vw,20px) 'JetBrains Mono',monospace;color:#ffd27a;letter-spacing:.3em}
 
+.card .vis.shot{aspect-ratio:auto;background:#0e0e11;display:flex;flex-direction:column}
+.shot .bb{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#24221e;border-bottom:1px solid #ffffff14}.shot .bb i{width:9px;height:9px;border-radius:50%;background:#ffffff30}
+.shot .bb span{margin-left:10px;font:500 11px 'JetBrains Mono',monospace;color:#a9a294;background:#ffffff0d;border-radius:4px;padding:3px 10px}
+.shot img{width:100%;height:auto;flex:1;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}.card:hover .shot img{transform:scale(1.04)}
+.shot{overflow:hidden}
 /* method */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .step{padding:5vh 2.4vw 8vh;border-right:1px solid var(--line);position:relative;overflow:hidden}.step:last-child{border:0}
@@ -271,20 +276,17 @@ footer a{border-bottom:1px solid #ffffff40}
   <div class="stage">
    <div class="cam">
     <article class="card">
-     <div class="vis v-orq" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
-      <div class="col"><b>À FAIRE</b><div class="t"></div><div class="t"></div><div class="t"></div></div>
-      <div class="col"><b>EN COURS</b><div class="t ai"></div><div class="t"></div></div>
-      <div class="col"><b>FAIT</b><div class="t"></div><div class="t"></div><div class="t"></div><div class="t"></div></div></div>
+     <div class="vis shot"><div class="bb"><i></i><i></i><i></i><span>orqea.dev</span></div><img src="img/orqea.jpg" alt="Page d'accueil d'Orqea" loading="lazy" width="1000" height="625"></div>
      <div class="txt"><span class="mono">01 · SaaS · IA</span><h3>Orqea</h3><p>Des tableaux de projet où des agents IA font avancer les tâches jusqu'au code. Produit conçu et développé avec un associé, de l'interface aux agents.</p>
       <div class="tags"><span>Application web</span><span>Agents IA</span><span>Produit</span></div><a class="go" href="https://orqea.dev" target="_blank" rel="noopener">orqea.dev ↗</a></div>
     </article>
     <article class="card">
-     <div class="vis v-gp" aria-hidden="true"><div class="hd">Tier list</div><div class="row"><b>S</b><i></i></div><div class="row"><b>A</b><i></i></div><div class="row"><b>B</b><i></i></div><div class="row"><b>C</b><i></i></div></div>
+     <div class="vis shot"><div class="bb"><i></i><i></i><i></i><span>gachapulse.com</span></div><img src="img/gachapulse.jpg" alt="Page d'accueil de Gacha Pulse" loading="lazy" width="1000" height="625"></div>
      <div class="txt"><span class="mono">02 · Média · SEO</span><h3>Gacha Pulse</h3><p>Un média sur les jeux mobiles gacha : actualités, guides et classements. Une couverture suivie plutôt qu'un catalogue sans fin, pensée pour Google.</p>
       <div class="tags"><span>Site éditorial</span><span>Référencement</span><span>Contenu</span></div><a class="go" href="https://gachapulse.com" target="_blank" rel="noopener">gachapulse.com ↗</a></div>
     </article>
     <article class="card">
-     <div class="vis v-as" aria-hidden="true"><div class="sun"></div><div class="px"></div><div class="hero8"></div><div class="ttl">ASCENDRYA</div></div>
+     <div class="vis shot"><div class="bb"><i></i><i></i><i></i><span>ascendrya.com</span></div><img src="img/ascendrya.jpg" alt="Page d'accueil d'Ascendrya" loading="lazy" width="1000" height="625"></div>
      <div class="txt"><span class="mono">03 · Jeu vidéo</span><h3>Ascendrya</h3><p>Un RPG idle en pixel art pour PC et mobile. Site de lancement avec pré-inscription, récompenses communautaires et parrainage.</p>
       <div class="tags"><span>Landing page</span><span>Pré-inscription</span><span>Parrainage</span></div><a class="go" href="https://ascendrya.com" target="_blank" rel="noopener">ascendrya.com ↗</a></div>
     </article>
