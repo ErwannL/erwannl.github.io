@@ -15,7 +15,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f0e0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23ff5a1f' text-anchor='middle'%3EEL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Erwann Laplante — Développeur web freelance","description":"Création de sites web sur mesure, sites premium et automatisations IA pour les entreprises du Var.","email":"erwann.laplante.pro@gmail.com","telephone":"+33695524099","areaServed":"Var, Provence-Alpes-Côte d'Azur, France","address":{"@type":"PostalAddress","addressLocality":"La Valette-du-Var","postalCode":"83160","addressCountry":"FR"},"founder":{"@type":"Person","name":"Erwann Laplante"}}</script>
@@ -33,7 +34,7 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 'Inter Tight',sy
 
 /* header */
 header.top{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;color:#f1ede4;mix-blend-mode:difference}
-header.top .logo{font:400 26px/1 'Instrument Serif',serif;letter-spacing:-.01em}
+header.top .logo{font:400 26px/1 'Instrument Serif',serif;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:10px}header.top .logo img{width:34px;height:auto}
 header.top nav{display:flex;gap:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 header.top nav a{position:relative}header.top nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:currentColor;transition:right .4s}header.top nav a:hover:after{right:0}
 .prog{position:fixed;top:0;left:0;height:2px;z-index:85;background:var(--aur);width:calc(var(--s,0)*100%)}
@@ -240,7 +241,7 @@ footer a{border-bottom:1px solid #ffffff40}
 <body class="grain">
 <div class="prog" aria-hidden="true"></div>
 <header class="top">
- <a class="logo" href="#top">Erwann Laplante</a>
+ <a class="logo" href="#top"><img src="/img/logo-blanc.svg" alt="" width="34" height="29">Erwann Laplante</a>
  <nav aria-label="Navigation principale"><a href="#offres">Offres</a><a href="#realisations">Réalisations</a><a href="#methode">Méthode</a><a href="#contact">Contact</a></nav>
 </header>
 
@@ -379,7 +380,7 @@ site.<i>publier</i>();</pre></div>
   </form>
  </div>
  <footer>
-  <span>© 2026 Erwann Laplante · Développeur web freelance dans le Var</span>
+  <span style="display:inline-flex;align-items:center;gap:10px"><img src="/img/logo.svg" alt="" width="28" height="24">© 2026 Erwann Laplante · Développeur web freelance dans le Var</span>
   <span><a href="#ml" id="mlb">Mentions légales</a></span>
  </footer>
  <div id="ml"><p><b>Éditeur :</b> Erwann Laplante, La Valette-du-Var (83160), erwann.laplante.pro@gmail.com, 06 95 52 40 99. <b>Hébergement :</b> GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Ce site ne dépose aucun cookie et ne collecte aucune donnée : le formulaire ouvre simplement votre messagerie.</p></div>
