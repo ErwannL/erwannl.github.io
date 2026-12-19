@@ -216,6 +216,13 @@ footer{position:relative;display:flex;justify-content:space-between;flex-wrap:wr
 footer a{border-bottom:1px solid #ffffff40}
 #ml{position:relative;margin-top:24px;font-size:13px;color:#a9a294;max-width:760px;display:none}#ml.show{display:block}
 
+.vid{display:grid;grid-template-columns:auto 1fr;gap:6vw;align-items:center;padding:0 4vw 14vh}
+.vid video{width:min(360px,80vw);aspect-ratio:9/16;border-radius:22px;background:var(--ink);box-shadow:0 30px 70px #0f0e0c40;display:block}
+.vid h3{font:400 clamp(40px,4.6vw,72px)/1 'Instrument Serif',serif;letter-spacing:-.02em;margin-bottom:22px}.vid h3 i{color:var(--acc)}
+.vid ul{list-style:none;margin:0 0 28px;padding:0;max-width:520px}.vid li{padding:10px 0;border-top:1px solid var(--line)}
+.vid .cta{display:inline-block;background:var(--ink);color:var(--paper);padding:14px 24px;border-radius:40px;margin:0 12px 12px 0}
+.vid .ig{display:inline-block;padding:14px 0;border-bottom:1px solid currentColor}
+@media (max-width:900px){.vid{grid-template-columns:1fr;justify-items:center}}
 @media (max-width:900px){
  header.top nav{display:none}
  .hero .meta{top:80px;flex-direction:column;gap:6px}
@@ -327,6 +334,18 @@ footer a{border-bottom:1px solid #ffffff40}
  </div>
 </section>
 
+<section id="video">
+ <div class="chap"><h2 class="rv"><span class="n">04</span>En <i>vidéo</i></h2><p class="rv">Deux boulangeries identiques. Une seule a un site et un assistant qui répond la nuit. Exemple fictif, en 1 minute.</p></div>
+ <div class="vid">
+  <video class="rv" src="video/reel-boulangerie.mp4" poster="video/reel-boulangerie.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Vidéo : même boulangerie, 7 200 € de plus par an"></video>
+  <div class="rv">
+   <h3>Même boulangerie.<br><i>+7 200 €/an.</i></h3>
+   <ul><li>21 h : un client cherche « boulangerie près de moi ». Seul le site d'Inès apparaît.</li><li>22 h : son assistant IA prend une commande de 40 croissants. Le téléphone de Joseph sonne dans le vide.</li><li>La nuit : une demande de devis pour une pièce montée arrive pendant qu'elle dort.</li></ul>
+   <a class="cta" href="#contact">Je veux la maquette de mon site, gratuite →</a><a class="ig" href="https://www.instagram.com/erwann.laplante/" target="_blank" rel="noopener">Plus de vidéos sur Instagram ↗</a>
+  </div>
+ </div>
+</section>
+
 <section class="about">
  <div class="port pz rv" aria-hidden="true"><div class="ring"></div>
   <div class="layers">
@@ -353,7 +372,7 @@ site.<i>publier</i>();</pre></div>
 </section>
 
 <section class="faq" aria-label="Questions fréquentes">
- <div class="chap" style="padding-left:0;padding-right:0"><h2 class="rv"><span class="n">04</span>Vos <i>questions</i></h2></div>
+ <div class="chap" style="padding-left:0;padding-right:0"><h2 class="rv"><span class="n">05</span>Vos <i>questions</i></h2></div>
  <details><summary>Combien de temps pour avoir mon site ?<span>+</span></summary><p>Deux à trois semaines pour un site Essentiel, quatre à six semaines pour un site Premium. Les projets d'automatisation dépendent des outils à connecter : je vous donne un planning précis avec le devis.</p></details>
  <details><summary>Le site m'appartient-il vraiment ?<span>+</span></summary><p>Oui. Le code, les textes, les images et le nom de domaine sont à votre nom. Si un jour vous voulez changer de prestataire, je vous remets tout.</p></details>
  <details><summary>Que comprend l'abonnement mensuel ?<span>+</span></summary><p>L'hébergement, les sauvegardes, les mises à jour de sécurité, les petites modifications (horaires, tarifs, photos, actualités) et un point sur vos statistiques. Sans engagement de durée.</p></details>
