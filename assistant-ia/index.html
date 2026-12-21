@@ -5,17 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="darkreader-lock">
 <title>Assistant IA pour votre site · répond à vos clients 24 h/24 · Erwann Laplante</title>
-<meta name="description" content="Un assistant IA sur votre site qui répond aux questions de vos clients et note leurs demandes de rendez-vous, de réservation ou de devis, même la nuit. Dès 29 € par mois, pour les TPE du Var.">
+<meta name="description" content="Un assistant IA sur votre site qui répond aux questions de vos clients et note leurs demandes de rendez-vous, de réservation ou de devis, même la nuit. Dès 29 € par mois, installé sur votre site actuel.">
 <meta property="og:title" content="Votre site répond à vos clients, même à 23 h">
 <meta property="og:description" content="Assistant IA d'accueil et de prise de rendez-vous pour les sites de TPE. Dès 29 €/mois.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://erwannl.github.io/assistant-ia/">
+<meta property="og:image" content="https://erwannl.github.io/img/partage-assistant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://erwannl.github.io/assistant-ia/">
 <meta name="theme-color" content="#0f0e0c">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <style>
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :root{--paper:#f1ede4;--ink:#0f0e0c;--mute:#6d675e;--line:#0f0e0c26;--acc:#ff5a1f;--vio:#6b4cff;--aur:linear-gradient(120deg,#ff5a1f 0%,#ff8a3d 30%,#ffb347 52%,#c46bff 78%,#6b4cff 100%)}
@@ -24,7 +34,7 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 'Inter Tight',sy
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .lbl{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .w{max-width:1240px;margin:0 auto;padding:0 4vw}
-.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}.js .rv.in{opacity:1;transform:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--aur);color:var(--ink);border-radius:99px;padding:18px 30px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:transform .3s,box-shadow .3s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px #ff5a1f55}
 .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--paper);box-shadow:none}
@@ -32,9 +42,9 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 'Inter Tight',sy
 header.top{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:#f1ede4d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.top.sc{border-color:var(--line)}
 header.top .logo{font:400 25px/1 'Instrument Serif',serif;display:inline-flex;align-items:center;gap:10px}header.top .logo img{width:32px;height:auto}
-header.top nav{display:flex;gap:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+header.top nav{display:flex;align-items:center;gap:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 @media (max-width:760px){header.top nav a:not(.cta){display:none}}
-header.top nav .cta{padding:8px 14px;border-radius:99px;background:var(--ink);color:var(--paper)}
+header.top nav .cta{padding:12px 16px;border-radius:99px;background:var(--ink);color:var(--paper)}
 
 /* hero */
 .hero{position:relative;min-height:100svh;padding:130px 0 70px;display:grid;align-items:center;overflow:hidden}
@@ -146,6 +156,12 @@ pre .k{color:#ffb347}pre .v{color:#c4a6ff}
 .contact .btn{background:var(--ink);color:var(--paper)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:14vh;padding-top:22px;border-top:1px solid #0f0e0c40;font-size:13px}
 footer a{border-bottom:1px solid #0f0e0c55}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}section[id]{scroll-margin-top:50px}
+.essai{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;max-width:680px;position:relative}.essai input{flex:1 1 230px;font:inherit;font-size:17px;padding:16px 20px;border:0;border-radius:99px;background:#fff;color:var(--ink)}
+.essai .long{flex-basis:100%}.essai .piege{position:absolute;width:1px;height:1px;padding:0;opacity:0;pointer-events:none}.essai p{flex-basis:100%;font-size:15px}.essai p a{border-bottom:1px solid}.essai [role=alert]{font-weight:600;font-size:16px}
+.merci{margin-top:36px;max-width:680px;background:var(--ink);color:var(--paper);border-radius:22px;padding:30px 32px}.merci b{display:block;font:400 36px/1.1 'Instrument Serif',serif;margin-bottom:8px}
+@media (max-width:760px){section.s{padding:11vh 0}.intro{margin-bottom:6vh;gap:26px}.hero{padding:110px 0 60px}.tel{margin-top:30px}.heure{right:-4px}.contact{padding:11vh 0 8vh}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.tel,.dot{animation:none}.b{opacity:1;transform:none;transition:none}}
 </style>
 <script defer src="https://noyau.unicorn-geological.ts.net/api/site/n.js" data-site="nys_-nLUzW1Wdi9lLkxgmLPhL7cd"></script>
 </head>
@@ -160,9 +176,9 @@ footer a{border-bottom:1px solid #0f0e0c55}
  <div class="orb o1"></div><div class="orb o2"></div>
  <div class="w">
   <div>
-   <span class="mono"><span class="dot"></span>Assistant IA pour les sites de TPE · Var</span>
+   <span class="mono"><span class="dot"></span>Assistant IA pour les sites de TPE et PME</span>
    <h1>Votre site répond à vos clients. <em>Même à 23 h.</em></h1>
-   <p class="chapo">Un assistant sur votre site qui répond aux questions (tarifs, horaires, accès…) et note les demandes de rendez-vous, de réservation ou de devis. Vous recevez tout sur votre téléphone, il ne vous reste qu’à confirmer.</p>
+   <p class="chapo">Un assistant sur votre site qui répond aux questions (tarifs, horaires, accès…) et note les demandes de rendez-vous, de réservation ou de devis. Vous êtes prévenu à chaque demande, il ne vous reste qu’à confirmer.</p>
    <div class="actions"><a class="btn" href="#demo">Essayer la démo →</a><a class="btn ghost" href="#tarifs">Dès 29 € / mois</a></div>
    <div class="meta mono"><span>Répond en quelques secondes</span><span>Sans engagement</span><span>Installé en une ligne</span></div>
   </div>
@@ -204,7 +220,7 @@ footer a{border-bottom:1px solid #0f0e0c55}
    <button class="carte rv" data-client="demo-plombier" style="--c:#1d4ed8"><i class="pas"></i><small>Artisan du bâtiment</small><b>Durand Plomberie</b><p>Urgences, zone d’intervention, prix « à partir de », demandes de devis et de rappel.</p><div class="q"><span>J’ai une fuite</span><span>Vous venez à Hyères ?</span></div><span class="go">Lancer la démo →</span></button>
    <button class="carte rv" data-client="demo-restaurant" style="--c:#9a3412"><i class="pas"></i><small>Restaurant</small><b>La Table du Port</b><p>Horaires, menus, allergies, groupes, terrasse, réservation de table.</p><div class="q"><span>Une table pour 4 ce soir</span><span>Du végétarien ?</span></div><span class="go">Lancer la démo →</span></button>
   </div>
-  <p class="note-demo rv">Et sur un vrai site : <a href="demo/">voir l’assistant installé sur une maquette de site de sophrologue →</a></p>
+  <p class="note-demo rv">Et en situation : <a href="demo/">voir l’assistant installé sur une maquette de site de sophrologue →</a></p>
  </div>
 </section>
 
@@ -239,10 +255,10 @@ footer a{border-bottom:1px solid #0f0e0c55}
      <li>Mise à jour de votre fiche une fois par mois</li>
      <li>Jusqu’à 300 conversations par mois</li>
     </ul>
-    <a class="btn ghost" href="mailto:erwann.laplante.pro@gmail.com?subject=Assistant%20IA%20-%20offre%20Essentiel">Choisir Essentiel</a>
+    <a class="btn ghost" href="#contact" data-offre="Essentiel">Choisir Essentiel</a>
    </div>
    <div class="offre pro rv">
-    <div class="nom"><span class="lbl" style="color:#a9a294">Pro</span><span class="badge">Le plus choisi</span></div>
+    <div class="nom"><span class="lbl" style="color:#a9a294">Pro</span><span class="badge">Le plus complet</span></div>
     <div class="prix">49 €<small> / mois</small></div>
     <p class="sous">Pour les entreprises qui reçoivent beaucoup de demandes.</p>
     <ul>
@@ -253,7 +269,7 @@ footer a{border-bottom:1px solid #0f0e0c55}
      <li>Jusqu’à 1 000 conversations par mois</li>
      <li>Plusieurs langues pour la clientèle touristique</li>
     </ul>
-    <a class="btn" href="mailto:erwann.laplante.pro@gmail.com?subject=Assistant%20IA%20-%20offre%20Pro">Choisir Pro →</a>
+    <a class="btn" href="#contact" data-offre="Pro">Choisir Pro →</a>
    </div>
   </div>
   <p class="mentions-prix rv">Mise en place offerte si je crée votre site, 90 € pour l’ajouter à un site existant. Besoin d’un lien avec votre agenda en ligne, votre logiciel de caisse ou votre CRM ? C’est possible, sur devis.</p>
@@ -275,13 +291,13 @@ footer a{border-bottom:1px solid #0f0e0c55}
 
 <section class="s faq" id="questions" aria-label="Questions fréquentes">
  <div class="w">
-  <span class="lbl">Questions</span><h2 class="rv" style="margin-bottom:7vh">Ce qu’on me <em>demande souvent.</em></h2>
-  <details><summary>Est-ce qu’il prend vraiment les rendez-vous ?</summary><p>Il note la demande complète (qui, quoi, quand, comment joindre la personne) et vous la transmet tout de suite. C’est vous qui confirmez, par SMS ou par téléphone : vous gardez la main sur votre planning et rien n’est réservé sans vous. Un lien direct avec votre agenda en ligne (Google Agenda, Planity, Doctolib…) est possible sur devis.</p></details>
+  <span class="lbl">Questions</span><h2 class="rv" style="margin-bottom:7vh">Vos questions, <em>sans détour.</em></h2>
+  <details><summary>Est-ce qu’il prend vraiment les rendez-vous ?</summary><p>Il note la demande complète (qui, quoi, quand, comment joindre la personne) et vous la transmet tout de suite. C’est vous qui confirmez, par SMS ou par téléphone : vous gardez la main sur votre planning et rien n’est réservé sans vous. Un lien direct avec un agenda comme Google Agenda est possible sur devis. Si vous utilisez déjà Planity ou Doctolib, l’assistant peut envoyer le client vers votre page de réservation.</p></details>
   <details><summary>Et s’il ne connaît pas la réponse ?</summary><p>Il le dit simplement, propose de vous transmettre la question ou donne votre numéro. Il est réglé pour ne jamais inventer un tarif, un horaire ou un service.</p></details>
-  <details><summary>Ça marche avec mon site actuel ?</summary><p>Oui, avec la plupart des sites : WordPress, Wix, Squarespace, Webflow, Shopify ou site sur mesure. Il suffit de pouvoir ajouter une ligne de code, et je m’en occupe.</p></details>
+  <details><summary>Ça marche avec mon site actuel ?</summary><p>Oui, avec la plupart des sites : WordPress, Wix, Squarespace, Webflow, Shopify ou site sur mesure. Il suffit de pouvoir ajouter une ligne de code, et je m’en occupe. Certaines formules gratuites de ces outils ne le permettent pas : je vérifie avant.</p></details>
   <details><summary>Mes clients vont-ils comprendre que c’est une IA ?</summary><p>Oui, c’est indiqué clairement, et c’est mieux ainsi : les gens apprécient une réponse immédiate et honnête. L’assistant se présente comme « l’assistant de » votre entreprise.</p></details>
   <details><summary>Que se passe-t-il au-delà du nombre de conversations ?</summary><p>L’assistant continue de fonctionner. Si le dépassement se répète, je vous propose l’offre au-dessus, jamais de facture surprise.</p></details>
-  <details><summary>Et le RGPD ?</summary><p>L’assistant ne dépose aucun cookie. Les demandes sont stockées de façon sécurisée et effacées au bout de 90 jours. Une mention claire est affichée sous l’assistant, et je vous fournis le paragraphe à ajouter à vos mentions légales.</p></details>
+  <details><summary>Et le RGPD ?</summary><p>L’assistant ne dépose aucun cookie. Les demandes sont stockées chez Cloudflare et effacées au bout de 90 jours. Les messages sont traités par Claude, l’IA d’Anthropic (États-Unis), qui ne s’en sert pas pour s’entraîner. Une mention claire est affichée sous l’assistant, et je vous fournis le paragraphe à ajouter à vos mentions légales.</p></details>
  </div>
 </section>
 
@@ -290,8 +306,16 @@ footer a{border-bottom:1px solid #0f0e0c55}
   <span class="lbl" style="color:#0f0e0c">Contact</span>
   <h2 class="serif" style="font-size:clamp(46px,6.4vw,104px);line-height:.98;letter-spacing:-.03em;margin-top:18px">On l’essaie sur <em>votre</em> site ?</h2>
   <p style="font-size:19px;max-width:620px;margin-top:22px">Envoyez-moi l’adresse de votre site : je vous prépare une démo avec vos vraies informations, gratuitement et sans engagement.</p>
-  <div class="actions"><a class="btn" href="mailto:erwann.laplante.pro@gmail.com?subject=D%C3%A9mo%20assistant%20IA%20pour%20mon%20site">erwann.laplante.pro@gmail.com</a><a class="btn ghost" href="tel:+33695524099">06 95 52 40 99</a></div>
-  <footer><span>© 2026 Erwann Laplante · Développeur web freelance · La Valette-du-Var</span><span><a href="/">Tous mes services</a></span></footer>
+  <div id="ez"><form class="essai" id="ef" data-noyau-conversion="demande de démo assistant">
+   <input class="long" name="site" required maxlength="200" aria-label="Adresse de votre site" placeholder="Adresse de votre site (ou nom de l’entreprise)">
+   <input name="nom" required maxlength="100" autocomplete="name" aria-label="Votre nom" placeholder="Votre nom">
+   <input name="joindre" required maxlength="120" autocomplete="email" aria-label="E-mail ou téléphone" placeholder="E-mail ou téléphone">
+   <input class="piege" name="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn" type="submit" id="eb">Recevoir ma démo →</button>
+   <p id="ee" role="alert" hidden></p>
+   <p>Ou directement : <a href="mailto:erwann.laplante.pro@gmail.com?subject=D%C3%A9mo%20assistant%20IA%20pour%20mon%20site">erwann.laplante.pro@gmail.com</a> · <a href="tel:+33695524099">06 95 52 40 99</a>. Réponse sous 24 h ouvrées, coordonnées effacées après 90 jours.</p>
+  </form></div>
+  <footer><span>© 2026 Erwann Laplante · Développeur web freelance · La Valette-du-Var</span><span><a href="/">Tous mes services</a> · <a href="/#ml">Mentions légales</a></span></footer>
  </div>
 </section>
 </main>
@@ -303,10 +327,22 @@ footer a{border-bottom:1px solid #0f0e0c55}
  addEventListener('scroll',function(){hd.classList.toggle('sc',scrollY>20)},{passive:true});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+ // demande de démo
+ var F=document.getElementById('ef'),ee=document.getElementById('ee'),eb=document.getElementById('eb'),offre='';
+ [].forEach.call(document.querySelectorAll('[data-offre]'),function(a){a.addEventListener('click',function(){offre=a.dataset.offre})});
+ F.onsubmit=function(e){e.preventDefault();ee.hidden=true;eb.disabled=true;eb.textContent='Envoi…';
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},12000);
+  fetch('https://accueil-ia.erwannl.workers.dev/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({client:'erwann-laplante',nom:F.nom.value,joindre:F.joindre.value,besoin:'Démo assistant IA'+(offre?' · offre '+offre:''),message:'Site : '+F.site.value,piege:F.piege.value})})
+  .then(function(r){return r.json().then(function(j){
+   if(r.status===400){ee.textContent=j.erreur;ee.hidden=false;return}
+   if(!r.ok||!j.ok)throw 0;
+   var d=document.createElement('div');d.className='merci';d.tabIndex=-1;d.innerHTML='<b>Demande bien reçue.</b><p></p>';d.lastChild.textContent='Merci '+F.nom.value.trim()+'. Je vous réponds sous 24 h ouvrées ('+F.joindre.value.trim()+').';document.getElementById('ez').replaceChildren(d);d.focus()})})
+  .catch(function(){ee.textContent='L’envoi n’a pas abouti. Votre texte est conservé : réessayez, ou écrivez-moi directement ci-dessous.';ee.hidden=false})
+  .then(function(){clearTimeout(t);eb.disabled=false;eb.textContent='Recevoir ma démo →'})};
  // conversation animée du téléphone
  var bs=[].slice.call(document.querySelectorAll('#anim .b')),i=0;
  function suite(){if(i<bs.length){bs[i++].classList.add('on');setTimeout(suite,i===1?900:1700)}else setTimeout(function(){bs.forEach(function(b){b.classList.remove('on')});i=0;setTimeout(suite,800)},6000)}
- setTimeout(suite,700);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(suite,700);
  // démos
  var cartes=[].slice.call(document.querySelectorAll('.carte[data-client]'));
  cartes.forEach(function(c){c.addEventListener('click',function(){
