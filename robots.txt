@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /maquettes/
+
+Sitemap: https://erwannl.github.io/sitemap.xml
