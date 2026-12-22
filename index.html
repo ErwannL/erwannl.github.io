@@ -178,6 +178,7 @@ section[id]{scroll-margin-top:60px}
 /* dépannages */
 .dep{padding:0 4vw 13vh}
 .depg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tst{padding:0 4vw 5vh;font:400 clamp(26px,2.4vw,36px)/1.25 'Instrument Serif',serif}.tst a{border-bottom:2px solid var(--acc)}
 .dc{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 0 0 1px var(--line)}
 .dc h3{font:400 30px/1.08 'Instrument Serif',serif;letter-spacing:-.01em}
 .dc p{color:#57514a;font-size:15.5px;margin-top:12px}.dc p.test{padding-top:12px;border-top:1px dashed var(--line)}.dc p.test b{color:var(--ink);font-weight:600}
@@ -266,6 +267,7 @@ footer a{border-bottom:1px solid #ffffff40}
 .vid .cta{display:inline-block;background:var(--ink);color:var(--paper);padding:14px 24px;border-radius:40px;margin:0 12px 12px 0}
 .vid .ig{display:inline-block;padding:14px 0;border-bottom:1px solid currentColor}
 @media (min-width:901px) and (max-width:1200px){.depg{grid-template-columns:1fr 1fr}.exg{grid-template-columns:1fr 1fr}.mel{grid-template-columns:1fr}header.top nav{gap:20px}}
+@media (min-width:901px) and (max-width:1200px){header.top .logo{flex:none}header.top nav{font-size:12px;letter-spacing:.07em;gap:18px;white-space:nowrap}header.top .dr{gap:18px}header.top nav a[href="#methode"]{display:none}}
 @media (max-width:900px){.vid{grid-template-columns:1fr;justify-items:center}}
 @media (max-width:900px){
  header.top{padding:10px 4vw}.burger{display:grid}header.top .logo{font-size:23px}header.top .dr{gap:8px}header.top .cta{padding:12px 16px}
@@ -307,7 +309,7 @@ footer a{border-bottom:1px solid #ffffff40}
 <header class="top" id="hd">
  <a class="logo" href="#top"><img src="/img/logo.svg" alt="" width="34" height="29">Erwann Laplante</a>
  <div class="dr">
-  <nav id="menu" aria-label="Navigation principale"><a href="#offres">Offres</a><a href="#depannage">Dépannage</a><a href="#realisations">Réalisations</a><a href="#methode">Méthode</a><a href="/assistant-ia/">Assistant IA</a></nav>
+  <nav id="menu" aria-label="Navigation principale"><a href="#offres">Offres</a><a href="#depannage">Dépannage</a><a href="#realisations">Réalisations</a><a href="#methode">Méthode</a><a href="/assistant-ia/">Assistant IA</a><a href="/testez-votre-site/">Tester mon site</a></nav>
   <a class="cta" href="#contact">Me contacter</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
  </div>
@@ -339,7 +341,7 @@ footer a{border-bottom:1px solid #ffffff40}
  <h2 class="rv">Vous avez reçu <i style="white-space:nowrap">un e-mail</i> de ma part ?</h2>
  <div class="g">
   <p class="rv"><b>C'est bien moi.</b>J'écris à des entreprises dont le site a un défaut visible ou a vieilli, à partir d'informations publiques. C'est moi qui vous réponds, à l'adresse erwann.laplante.pro@gmail.com.</p>
-  <p class="rv"><b>Vérifiez par vous-même.</b>Chaque <a href="#depannage">dépannage</a> indique comment constater le problème en une minute, sans rien installer.</p>
+  <p class="rv"><b>Vérifiez par vous-même.</b>Chaque <a href="#depannage">dépannage</a> indique comment constater le problème en une minute, sans rien installer. Ou lancez le <a href="/testez-votre-site/">test gratuit de votre site</a>.</p>
   <p class="rv"><b>Rien ne vous engage.</b>Si j'ai préparé une maquette, elle est gratuite. Pas intéressé ? Répondez « non merci » : je ne vous recontacte pas, et je la retire si vous le souhaitez.</p>
  </div>
 </section>
@@ -369,6 +371,7 @@ footer a{border-bottom:1px solid #ffffff40}
 
 <section id="depannage" aria-label="Dépannage à prix fixe">
  <div class="chap"><h2 class="rv"><span class="n">02</span>Le <i>dépannage</i></h2><p class="rv">Un problème précis sur votre site actuel ? Prix annoncé d'avance, et vous ne payez qu'une fois que c'est en place et que vous l'avez vérifié vous-même.</p></div>
+ <p class="tst rv">Vous ne savez pas si votre site a un problème ? <a href="/testez-votre-site/">Testez-le gratuitement →</a></p>
  <div class="dep"><div class="depg">
   <article class="dc rv" id="cookies"><h3>Cookies sans accord du visiteur</h3><p>Bandeau conforme aux règles de la CNIL, traceurs bloqués tant que le visiteur n'a pas accepté, politique de confidentialité mise à jour.</p><p class="test"><b>Pour vérifier :</b> ouvrez votre site en navigation privée. S'il utilise Google Analytics ou un pixel publicitaire et qu'aucun bandeau ne propose de refuser, il y a un problème.</p><div class="px">120 €<small>en une fois</small></div><a href="#contact" data-besoin="Mise en conformité cookies (120 €)">Demander →</a></article>
   <article class="dc rv" id="https"><h3>Site « non sécurisé »</h3><p>Mise en place du HTTPS (le cadenas), renouvellement automatique et redirection de toutes les pages.</p><p class="test"><b>Pour vérifier :</b> tapez votre adresse avec https:// devant. Si le navigateur affiche une erreur, vos visiteurs la voient aussi.</p><div class="px">150 €<small>en une fois</small></div><a href="#contact" data-besoin="Réparation HTTPS (150 €)">Demander →</a></article>

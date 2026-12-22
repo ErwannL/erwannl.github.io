@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tester son site internet gratuitement : téléphone, HTTPS, cookies, vitesse</title>
+<meta name="description" content="Tapez l'adresse de votre site : en quelques secondes, vous savez s'il s'adapte aux téléphones, s'il est sécurisé et s'il répond vite. Gratuit, sans inscription, expliqué en français clair.">
+<meta property="og:title" content="Votre site fonctionne-t-il bien ? Testez-le gratuitement">
+<meta property="og:description" content="Téléphone, HTTPS, cookies, vitesse : la réponse en quelques secondes, expliquée en français clair. Sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://erwannl.github.io/testez-votre-site/">
+<meta property="og:image" content="https://erwannl.github.io/img/partage-testeur.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="canonical" href="https://erwannl.github.io/testez-votre-site/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Testez votre site","url":"https://erwannl.github.io/testez-votre-site/","description":"Outil gratuit qui vérifie la page d'accueil d'un site : téléphone, HTTPS, cookies, vitesse de réponse, présentation dans Google.","applicationCategory":"BusinessApplication","operatingSystem":"Tous","inLanguage":"fr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Erwann Laplante","url":"https://erwannl.github.io/"}}</script>
+<script>
+// Lien partagé (?site=monsite.fr) : l'adresse est lue puis retirée de l'URL, avant la mesure d'audience.
+window.siteDemande=new URLSearchParams(location.search).get('site')||'';if(window.siteDemande)history.replaceState(null,'',location.pathname+location.hash);
+</script>
+<style>
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/inter-tight.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{--paper:#f1ede4;--ink:#0f0e0c;--mute:#57514a;--line:#0f0e0c26;--acc:#ff5a1f;--bon:#1c7c4a;--cor:#b3330a;--ver:#8a5a00;--aur:linear-gradient(120deg,#ff5a1f 0%,#ff8a3d 30%,#ffb347 52%,#c46bff 78%,#6b4cff 100%)}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}img{display:block}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}[hidden]{display:none!important}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em;text-wrap:balance}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:12px 18px;z-index:9}.skip:focus{left:8px}
+.w{max-width:1080px;margin:0 auto;padding:0 5vw}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4vw}
+.logo{display:inline-flex;align-items:center;gap:10px;font:400 25px/1 'Instrument Serif',serif;text-decoration:none;white-space:nowrap}
+.ret{font-size:15px;text-underline-offset:4px;padding:10px 0;white-space:nowrap}
+
+.hero{padding-top:clamp(40px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+h1{font-size:clamp(50px,9vw,118px);line-height:.95;letter-spacing:-.035em;max-width:11ch}
+h1 i{background:var(--aur);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.hero .in{font-size:20px;max-width:560px;margin:26px 0 34px}
+.test{display:flex;gap:8px;background:#fff;border-radius:22px;padding:8px;box-shadow:0 0 0 1.5px var(--ink);max-width:760px}
+.test:focus-within{box-shadow:0 0 0 3px var(--acc)}
+.test input{flex:1;border:0;background:none;padding:14px 16px;font-size:21px;outline:none}
+.test button,.btn{border:0;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;padding:16px 26px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block;transition:background .2s,color .2s}
+.test button:hover,.btn:hover{background:var(--acc);color:var(--ink)}button:disabled{opacity:.65;cursor:wait}
+.note{font-size:15.5px;color:var(--mute);margin-top:14px;max-width:640px}
+.err{color:var(--cor);font-weight:600;margin-top:14px}
+
+/* résultat */
+.res{background:#fff;padding:clamp(48px,8vh,90px) 0;outline:none;scroll-margin-top:0}
+.res h2{font-size:clamp(38px,5.4vw,68px);line-height:1.02}
+.res .cible{color:var(--mute);overflow-wrap:anywhere;margin-bottom:8px}
+.res .bilan{font-size:20px;max-width:640px;margin-top:16px}
+.pts{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.pt{display:grid;grid-template-columns:150px 1fr;gap:8px 28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.et{font-weight:600;font-size:15.5px;display:flex;gap:9px;align-items:center;height:32px}
+.et svg{flex:none;width:20px;height:20px}
+.bon .et{color:var(--bon)}.a_corriger .et{color:var(--cor)}.a_verifier .et{color:var(--ver)}.inconnu .et{color:var(--mute)}
+.pt h3{font-size:28px;line-height:1.14}
+.pt p{margin-top:8px;color:var(--mute);max-width:66ch;text-wrap:pretty}.pt p b{color:var(--ink);font-weight:600}
+.pt .of{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:16px;color:var(--ink)}
+.pt .of button{background:none;border:1.5px solid var(--ink);border-radius:12px;padding:9px 16px;font-weight:600;cursor:pointer}.pt .of button:hover{background:var(--ink);color:var(--paper)}
+.att{display:flex;gap:16px;align-items:center;font-size:20px}.att i{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(1turn)}}
+.suite{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px}.lien{background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0}
+
+/* demande */
+.dem{background:var(--ink);color:var(--paper);padding:clamp(52px,9vh,100px) 0}
+.dem .g{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw}
+.dem h2{font-size:clamp(40px,5vw,66px);line-height:1}.dem .g>div>p{color:#c9c2b5;margin-top:18px}
+.dem label{display:block;font-size:15.5px;color:#c9c2b5;margin-bottom:18px}
+.dem input,.dem textarea{display:block;width:100%;margin-top:6px;background:#ffffff12;border:1px solid #ffffff40;border-radius:12px;padding:13px 15px;color:var(--paper);font-size:18px}
+.dem textarea{min-height:120px;resize:vertical}.dem .btn{background:var(--aur);color:var(--ink)}.dem .err{color:#ffb347}
+.dem .piege{position:absolute;left:-9999px}.dem small{display:block;font-size:14.5px;color:#a9a294;margin-top:16px}
+.merci b{display:block;font:400 42px/1.05 'Instrument Serif',serif;margin-bottom:12px}
+
+.sec{padding:clamp(56px,9vh,110px) 0}
+.sec h2{font-size:clamp(38px,5vw,64px);line-height:1.02;margin-bottom:34px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 5vw}.cols h3{font-size:29px;line-height:1.1;margin-bottom:6px}.cols p{color:var(--mute);margin-bottom:18px}
+.non{border-top:1px solid var(--line);margin-top:30px;padding-top:34px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:22px 0;font:400 28px/1.2 'Instrument Serif',serif}details p{color:var(--mute);max-width:68ch;padding-bottom:26px}
+footer{padding:30px 0 90px;font-size:15px;color:var(--mute)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+@media (max-width:760px){
+ body{font-size:17px}.logo{font-size:22px}.test{flex-direction:column;border-radius:20px}.test input{font-size:19px;width:100%}
+ .pt{grid-template-columns:1fr;padding:22px 0}.et{height:auto}.pt h3{font-size:26px}.dem .g,.cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.att i{animation-duration:3s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#adresse">Aller au test</a>
+<header class="top"><a class="logo" href="/"><img src="/img/logo.svg" alt="" width="34" height="29">Erwann Laplante</a><a class="ret" href="/">Voir mes services</a></header>
+<main>
+<section class="hero w">
+ <h1>Testez <i>votre site.</i></h1>
+ <p class="in">Tapez son adresse. En quelques secondes, vous savez s'il s'adapte aux téléphones, s'il est sécurisé et s'il répond vite.</p>
+ <form class="test" id="tf" novalidate>
+  <input id="adresse" name="adresse" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="monsite.fr" aria-label="Adresse de votre site" aria-describedby="tn">
+  <button type="submit" id="tb">Tester mon site</button>
+ </form>
+ <p class="err" id="te" role="alert" hidden></p>
+ <p class="note" id="tn">Gratuit, sans inscription ni e-mail. L'outil visite la page d'accueil comme le ferait un visiteur et n'enregistre pas l'adresse testée.</p>
+</section>
+
+<section class="res" id="res" tabindex="-1" aria-live="polite" hidden><div class="w" id="rc"></div></section>
+
+<section class="dem" id="demande" hidden><div class="w g">
+ <div><h2>Je peux m'en occuper.</h2><p>Je suis Erwann, développeur web indépendant dans le Var. Le résultat du test est joint à votre message : je le vérifie moi-même avant de vous répondre, sous 24 h ouvrées.</p><p>Pour un dépannage, vous payez une fois la réparation en place et vérifiée par vous.</p></div>
+ <div id="dz"><form id="df" data-noyau-conversion="demande depuis le testeur">
+  <label>Votre nom<input name="nom" required maxlength="100" autocomplete="name"></label>
+  <label>E-mail ou téléphone<input name="joindre" required maxlength="120" autocomplete="email"></label>
+  <label>Votre message (facultatif)<textarea name="msg" maxlength="600"></textarea></label>
+  <label class="piege" aria-hidden="true">Ne pas remplir<input name="piege" tabindex="-1" autocomplete="off"></label>
+  <button class="btn" type="submit" id="db">Envoyer ma demande</button>
+  <p class="err" id="de" role="alert" hidden></p>
+  <small>Votre message, vos coordonnées et le résultat du test me sont transmis pour vous répondre, puis effacés après 90 jours. <a href="/#ml">Mentions légales</a></small>
+ </form></div>
+</div></section>
+
+<section class="sec"><div class="w">
+ <h2>Ce que le test regarde</h2>
+ <div class="cols">
+  <div><h3>Le téléphone</h3><p>La page demande-t-elle aux téléphones de s'adapter à leur écran ? Votre numéro est-il un lien sur lequel on peut appuyer pour appeler ?</p></div>
+  <div><h3>La sécurité (HTTPS)</h3><p>Le cadenas fonctionne-t-il, et l'ancienne adresse en http y renvoie-t-elle toute seule ?</p></div>
+  <div><h3>Les cookies</h3><p>La page charge-t-elle un outil de suivi courant, comme Google Analytics ou le pixel Meta, sans bandeau d'accord reconnaissable ?</p></div>
+  <div><h3>La vitesse de réponse</h3><p>Combien de temps votre serveur met-il à envoyer les premières données ?</p></div>
+  <div><h3>La présentation dans Google</h3><p>La page a-t-elle un titre et une description ? Demande-t-elle par erreur à ne pas apparaître ?</p></div>
+  <div><h3>L'ouverture du site</h3><p>L'adresse mène-t-elle bien à un site, avec et sans « www » ?</p></div>
+ </div>
+ <div class="cols non">
+  <div><h3>Ce qu'il ne dit pas</h3><p>Il ne lit que la page d'accueil, à un instant donné. Il ne juge ni le design, ni les textes, ni votre position dans Google.</p></div>
+  <div><h3>Pas un avis juridique</h3><p>Sur les cookies, il signale ce qui mérite un coup d'œil. Un résultat « bon » ne prouve pas que le site est conforme, et un point « à vérifier » ne prouve pas l'inverse.</p></div>
+ </div>
+</div></section>
+
+<section class="w" style="padding-bottom:60px"><h2 style="font-size:clamp(38px,5vw,64px);line-height:1.02;margin-bottom:34px">Questions fréquentes</h2>
+ <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui, et vous n'avez rien à laisser pour voir le résultat. Je répare des sites pour vivre : si le test trouve quelque chose, vous pouvez me demander de m'en occuper, le confier à quelqu'un d'autre ou le régler vous-même.</p></details>
+ <details><summary>Que veut dire « site non sécurisé » ?</summary><p>Que le navigateur n'a pas pu établir une connexion chiffrée (HTTPS) avec votre site. Vos visiteurs voient une mention ou une alerte, et certains repartent. Il manque souvent un certificat, qui peut être gratuit, ou une redirection.</p></details>
+ <details><summary>Comment savoir si mon site est adapté aux téléphones ?</summary><p>Le test cherche le réglage de base dans la page. Le meilleur contrôle reste d'ouvrir votre site sur votre téléphone : s'il faut zoomer pour lire ou pour trouver votre numéro, il n'est pas adapté.</p></details>
+ <details><summary>Ai-je besoin d'un bandeau cookies ?</summary><p>Cela dépend de ce que votre site charge. Un site sans suivi publicitaire ni statistique peut s'en passer, et certaines mesures d'audience en sont dispensées sous conditions. La CNIL explique les règles sur <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs">cnil.fr</a>.</p></details>
+ <details><summary>Que devient l'adresse que je teste ?</summary><p>Elle n'est pas enregistrée. Elle passe par Cloudflare, qui héberge l'outil, et par l'annuaire DNS public de Google, qui permet de trouver le site. Si une adresse ne s'ouvre pas, votre navigateur essaie aussi de la joindre pour confirmer. Elle ne m'est transmise que si vous m'envoyez une demande.</p></details>
+</section>
+</main>
+<footer><div class="w"><span>© 2026 Erwann Laplante · Développeur web indépendant · La Valette-du-Var</span><span><a href="/">Mes services</a> · <a href="/#ml">Mentions légales</a></span></div></footer>
+
+<script>
+(()=>{
+ const API='https://accueil-ia.erwannl.workers.dev/api/',$=id=>document.getElementById(id);
+ const ETATS={a_corriger:['À corriger','M10 5v6M10 14.5v.5'],a_verifier:['À vérifier','M7.5 7.7a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.5M10 14.5v.5'],bon:['Bon','M6 10.3l2.8 2.8L14 7.4'],inconnu:['Non vérifié','M6.5 10h7']};
+ // espaces insécables devant la ponctuation française
+ const fine=t=>t.replace(/« /g,'«\u00a0').replace(/ ([?:;!»€])/g,'\u00a0$1');
+ const el=(nom,texte,classe)=>{const e=document.createElement(nom);if(texte)e.textContent=fine(texte);if(classe)e.className=classe;return e};
+ let rapport=null,besoin='',numero=0;
+
+ // Le navigateur du visiteur donne un second avis quand l'outil n'a pas pu ouvrir le site.
+ async function confirmer(r){
+  if(!r.confirmer)return;
+  const p=r.points.find(x=>x.id===r.confirmer.id);if(!p)return;
+  let ouvert=false;
+  try{await fetch(r.confirmer.url,{mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(10000)});ouvert=true}catch(_){}
+  if(p.id==='https'){
+   if(ouvert){p.titre='HTTPS : accepté par votre navigateur, refusé par l\'outil';p.detail='Votre navigateur ouvre la version sécurisée sans erreur, mais l\'outil n\'y est pas arrivé. Le certificat est peut-être incomplet : certains appareils pourraient alors afficher une alerte.';delete p.offre}
+   else{p.etat='a_corriger';p.detail+=' Votre propre navigateur n\'a pas réussi à l\'ouvrir non plus.'}
+  }else if(ouvert){p.etat='inconnu';p.titre='Votre site bloque sans doute les tests';p.detail='Votre navigateur arrive à le joindre, mais pas l\'outil. Un filtre contre les robots l\'explique souvent. Rien d\'anormal pour vos clients.'}
+  else{p.etat='a_corriger';p.detail='Ni l\'outil ni votre navigateur n\'ont réussi à l\'ouvrir. Il est peut-être en panne, ou mal configuré.'}
+ }
+
+ function afficher(r){
+  const z=$('rc'),n=e=>r.points.filter(p=>p.etat===e).length,c=n('a_corriger'),v=n('a_verifier'),pl=(k,s)=>k+' '+s+(k>1?'s':'');
+  const ordre=['a_corriger','a_verifier','inconnu','bon'];
+  r.points=[...r.points].sort((a,b)=>ordre.indexOf(a.etat)-ordre.indexOf(b.etat));
+  const lu=r.points.some(p=>p.id==='mobile');
+  z.replaceChildren(el('p',r.site,'cible'),
+   el('h2',c?pl(c,'point')+' à corriger':v?pl(v,'point')+' à vérifier':lu?'Rien à corriger ici.':'Le test n\'a pas pu aboutir.'),
+   el('p',c&&v?'Et '+pl(v,'point')+' à vérifier. Chaque ligne vous dit comment le constater vous-même.':c||v?'Chaque ligne vous dit comment le constater vous-même.':lu?'Tout ce que le test a pu vérifier est en ordre. Vous n\'avez besoin de personne pour ça.':'La page n\'a pas pu être lue, donc aucune conclusion sur son contenu.','bilan'));
+  const ul=el('ul','','pts');
+  for(const p of r.points){
+   const li=el('li','','pt '+p.etat),et=el('span',ETATS[p.etat][0],'et'),d=el('div');
+   et.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.6"/><path d="'+ETATS[p.etat][1]+'"/></svg>');
+   d.append(el('h3',p.titre),el('p',p.detail));
+   if(p.etat!=='bon')for(const [cle,titre] of [['verifier','Pour vérifier : '],['conseil','Que faire : ']])if(p[cle]){const q=el('p');q.append(el('b',titre),fine(p[cle]));d.append(q)}
+   if(p.id==='vitesse'){const q=el('p','Pour une mesure complète et gratuite : '),a=el('a','PageSpeed Insights, l\'outil de Google');a.href='https://pagespeed.web.dev/analysis?url='+encodeURIComponent('https://'+r.site+'/');a.target='_blank';a.rel='noopener';q.append(a);d.append(q)}
+   if(p.offre){const o=el('div','','of'),b=el('button','Me le confier');b.type='button';b.onclick=()=>demander(p.offre.libelle);o.append(b,el('span',p.offre.prix));d.append(o)}
+   li.append(et,d);ul.append(li);
+  }
+  const s=el('div','','suite'),autre=el('button','Tester un autre site','lien'),lien=el('button','Copier le lien de l\'outil','lien');
+  autre.type=lien.type='button';
+  autre.onclick=()=>{$('adresse').value='';$('adresse').focus()};
+  lien.onclick=async()=>{try{await navigator.clipboard.writeText('https://erwannl.github.io/testez-votre-site/');lien.textContent='Lien copié'}catch(_){lien.textContent='erwannl.github.io/testez-votre-site'}};
+  s.append(autre,lien);z.append(ul,s);
+  $('demande').hidden=!(c||v);
+ }
+
+ function demander(b){besoin=b;const t=$('df');if(t){if(!t.msg.value||t.msg.value===t.msg.dataset.auto)t.msg.value=t.msg.dataset.auto='Bonjour, je suis intéressé par : '+b+'.';$('demande').scrollIntoView();t.nom.focus({preventScroll:true})}else $('demande').scrollIntoView()}
+
+ $('tf').onsubmit=async e=>{
+  e.preventDefault();const moi=++numero,te=$('te'),tb=$('tb'),adresse=$('adresse').value.trim();
+  te.hidden=true;
+  if(!adresse){te.textContent='Indiquez l\'adresse de votre site.';te.hidden=false;$('adresse').focus();return}
+  tb.disabled=true;$('demande').hidden=true;besoin='';
+  const att=el('p','','att');att.append(el('i'),'Visite de votre site en cours…');$('rc').replaceChildren(att);$('res').hidden=false;
+  try{
+   const r=await fetch(API+'tester',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adresse}),signal:AbortSignal.timeout(45000)}),j=await r.json();
+   if(!r.ok)throw new Error(j.erreur);
+   if(j.confirmer)att.lastChild.textContent='Un point à confirmer avec votre navigateur…';
+   await confirmer(j);if(moi!==numero)return;
+   rapport=j;afficher(j);$('res').focus({preventScroll:true});$('res').scrollIntoView();
+  }catch(x){
+   $('res').hidden=true;
+   te.textContent=x instanceof TypeError||x.name==='TimeoutError'||x instanceof SyntaxError||!x.message?'Le test n\'a pas pu aboutir. Vérifiez votre connexion, puis réessayez.':x.message;te.hidden=false;
+  }finally{tb.disabled=false}
+ };
+
+ $('df').onsubmit=async e=>{
+  e.preventDefault();const F=e.target,de=$('de'),db=$('db');de.hidden=true;db.disabled=true;
+  const objet=besoin||'Suite au test de mon site',message='Site testé : '+rapport.site+'\n'+(F.msg.value.trim()?F.msg.value.trim()+'\n':'')+'Résultat du test :\n'+rapport.points.filter(p=>p.etat!=='bon').map(p=>'- '+ETATS[p.etat][0]+' · '+p.titre).join('\n');
+  try{
+   const r=await fetch(API+'contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client:'erwann-laplante',nom:F.nom.value,joindre:F.joindre.value,besoin:objet,message,piege:F.piege.value}),signal:AbortSignal.timeout(12000)}),j=await r.json();
+   if(r.status===400||r.status===429){de.textContent=j.erreur;de.hidden=false;return}
+   if(!r.ok||!j.ok)throw 0;
+   const d=el('div','','merci');d.tabIndex=-1;d.append(el('b','Demande bien reçue.'),el('p','Merci '+F.nom.value.trim()+'. Je vous réponds sous 24 h ouvrées ('+F.joindre.value.trim()+').'));$('dz').replaceChildren(d);d.focus();
+  }catch(_){
+   const a=el('a','Ouvrir ce message dans ma messagerie');a.href='mailto:erwann.laplante.pro@gmail.com?subject='+encodeURIComponent(objet)+'&body='+encodeURIComponent('Bonjour Erwann,\n\n'+message+'\n\n'+F.nom.value+' · '+F.joindre.value);
+   de.replaceChildren('L\'envoi n\'a pas abouti, votre texte est conservé. ',a,' ou appelez le 06 95 52 40 99.');de.hidden=false;
+  }finally{db.disabled=false}
+ };
+ if(window.siteDemande)$('adresse').value=window.siteDemande.slice(0,300);
+})();
+</script>
+<script defer src="https://noyau.unicorn-geological.ts.net/api/site/n.js" data-site="nys_-nLUzW1Wdi9lLkxgmLPhL7cd"></script>
+</body>
+</html>
