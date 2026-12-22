@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six Hours of Sun: a garden puzzle for PICO</title>
+<meta name="description" content="Drag the real sun across the sky, watch the shadows turn, and move the garden until every plant gets the light it needs. Free app for PICO OS 6.">
+<meta property="og:title" content="Six Hours of Sun">
+<meta property="og:description" content="A garden puzzle on a table in your room, for PICO OS 6.">
+<meta property="og:image" content="https://erwannl.github.io/six-hours-of-sun/edinburgh.jpg">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Instrument Serif';font-display:swap;src:url(/fonts/instrument-serif.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:400 600;font-display:swap;src:url(/fonts/inter-tight.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+body{background:#162e28;color:#f6f1e2;font:400 18px/1.6 'Inter Tight',system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:9vh 24px}
+h1{font:400 clamp(48px,10vw,104px)/1 'Instrument Serif',serif;letter-spacing:-.02em}
+h2{font:400 34px/1.2 'Instrument Serif',serif;margin:64px 0 16px}
+p{max-width:62ch;margin-top:18px}.lead{font-size:22px;color:#f4c854}
+a{color:#f4c854}a.get{display:inline-block;margin-top:32px;padding:15px 26px;border-radius:12px;background:#f4c854;color:#162e28;font-weight:600;text-decoration:none}
+a:focus-visible{outline:3px solid #f6f1e2;outline-offset:4px}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:56px}img{width:100%;height:auto;display:block;border-radius:12px}
+ol{padding-left:22px}li{margin-top:10px}code{font-family:ui-monospace,Consolas,monospace;font-size:15px;overflow-wrap:anywhere;color:#dfe9c9}
+small{display:block;margin-top:14px;color:#b9c6b6;font-size:15px}
+</style>
+</head>
+<body><main>
+<h1>Six Hours of Sun</h1>
+<p class="lead">A garden puzzle on a table in your room, for PICO OS 6.</p>
+<p>Tomatoes need six hours of direct sun. Ferns want almost none. Drag the sun along its real path, watch the shadows turn, and move the garden until everybody is happy.</p>
+<a class="get" href="six-hours-of-sun.apk" download>Download the APK (11 MB)</a>
+<small>Free, no account, no network. Watch <a href="https://youtu.be/BBZFOG6Rl9g">the video</a> first if you like (1 min 41 s).</small>
+<div class="shots">
+<img src="edinburgh.jpg" width="1200" height="800" alt="A model garden with a house, a tree and two planted beds, next to a panel for Edinburgh">
+<img src="toulon.jpg" width="1200" height="800" alt="A garden in Toulon with a shed that shades a bed of tomatoes">
+<img src="melbourne.jpg" width="1200" height="800" alt="A garden in Melbourne, with the sun in the north">
+</div>
+<h2>Install</h2>
+<ol>
+<li>Start the official PICO emulator, or connect a PICO headset with PICO OS 6 in developer mode.</li>
+<li>Run <code>adb install -r six-hours-of-sun.apk</code></li>
+<li>Open Six Hours of Sun from the app library, or run <code>adb shell am start -n com.erwannl.sixhours/.LaunchActivity</code></li>
+</ol>
+<p>Tested in the PICO emulator 6.3.0, not yet on a headset. In the emulator, the controller is more precise than the simulated hand.</p>
+<h2>Play</h2>
+<ol>
+<li>Point at the sun, hold the trigger and follow the dotted path. Or press Play the day.</li>
+<li>Drag the beds, the shed or the tree. Tap one to turn it.</li>
+<li>When every plant is happy, press Next garden. There are six.</li>
+</ol>
+<small>Made by <a href="/">Erwann Laplante</a> with Claude Code. SHA-256 of the APK: <code>ba47e3248afb6a1f5c073f256f14b1c87b166254f0f802a3d7eb8bcd3dc10492</code></small>
+</main></body></html>
