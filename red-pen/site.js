@@ -12,6 +12,12 @@ import { App } from "./js/app.js";
  */
 export class AssistantMount {
   /**
+   * The free model that Connect with OpenRouter sets up. The runtime's own default was
+   * often over its limit (HTTP 429). This one reads the page with its tools.
+   */
+  static FREE_MODEL = "nvidia/nemotron-3.5-lightning:free";
+
+  /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
   static GREETING = "Ask me about any red note, a company number, or the dates that protect you after signing. You can also paste a quote here.";
@@ -41,6 +47,8 @@ export class AssistantMount {
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
+      const { OpenRouterConnect } = await import("./runtime/openrouter-connect.js");
+      OpenRouterConnect.MODEL = AssistantMount.FREE_MODEL;
       const booted = await boot("#agent-app", {
         originUrl: siteBase,
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
