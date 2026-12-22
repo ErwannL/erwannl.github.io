@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Quand quitter son CDI ?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calculez à partir de quelle date vous pouvez quitter votre CDI pour vous lancer en micro-entreprise : rupture conventionnelle, chômage mensuel ou en capital, démission. Règles de décembre 2026, calcul dans votre navigateur.">
+<link rel="canonical" href="https://erwannl.github.io/dernier-lundi/">
+<meta property="og:title" content="Quand quitter son CDI ?">
+<meta property="og:description" content="Calculez à partir de quelle date vous pouvez quitter votre CDI pour vous lancer en micro-entreprise : rupture conventionnelle, chômage mensuel ou en capital, démission. Règles de décembre 2026, calcul dans votre navigateur.">
+<meta property="og:url" content="https://erwannl.github.io/dernier-lundi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="marque" href="index.html">Dernier lundi</a><nav><a href="avant-ou-apres.html">Créer sa micro avant ou après ?</a><a href="methode.html">Méthode et sources</a></nav></header>
+<main>
+<section class="band champ tete">
+  <div>
+    <h1>Quand <span style="white-space:nowrap">pouvez-vous</span> quitter votre CDI&nbsp;?</h1>
+    <p>Le calcul cherche le premier départ qui vous laisse toujours votre réserve de sécurité, pendant les deux ans qui suivent.</p>
+    <div class="bloc" aria-live="polite"><div class="feuille">
+      <div class="reliure" id="mois"></div>
+      <div class="jour" id="jour">lundi</div>
+      <div class="num" id="num"></div>
+      <p class="sous" id="sous"></p>
+    </div></div>
+  </div>
+  <form id="f" autocomplete="off">
+    <fieldset><legend>Aujourd'hui</legend><div class="grille">
+      <label for="brut">Salaire brut mensuel, primes comprises<span class="val"><input id="brut" type="number" inputmode="numeric" min="500" max="30000" step="10"><i>€</i></span></label>
+      <label for="net">Salaire net reçu sur votre compte<span class="val"><input id="net" type="number" inputmode="numeric" min="0" max="25000" step="10"><i>€</i></span></label>
+      <label for="depenses">Vos dépenses par mois<span class="val"><input id="depenses" type="number" inputmode="numeric" min="0" max="20000" step="10"><i>€</i></span></label>
+      <label for="epargne">Épargne disponible<span class="val"><input id="epargne" type="number" inputmode="numeric" min="0" max="1000000" step="100"><i>€</i></span></label>
+    </div></fieldset>
+    <fieldset><legend>Votre activité, sans optimisme</legend><div class="grille">
+      <label for="activite" class="large">Type d'activité<select id="activite"></select></label>
+      <label for="ca1">Encaissé le premier mois<span class="val"><input id="ca1" type="number" inputmode="numeric" min="0" max="50000" step="10"><i>€</i></span></label>
+      <label for="caCible">Encaissé par mois en rythme normal<span class="val"><input id="caCible" type="number" inputmode="numeric" min="0" max="50000" step="10"><i>€</i></span></label>
+      <label for="montee">Temps pour atteindre ce rythme<span class="val"><input id="montee" type="number" inputmode="numeric" min="1" max="24"><i>mois</i></span></label>
+      <label for="caCote">Encaissé par mois à côté du CDI, si vous commencez avant<span class="val"><input id="caCote" type="number" inputmode="numeric" min="0" max="20000" step="10"><i>€</i></span></label>
+    </div></fieldset>
+    <details id="plus"><summary>Affiner : âge, ancienneté, réserve, congés…</summary><div class="grille">
+      <label for="age">Âge à la fin du contrat<select id="age"><option value="moins26">18 à 25 ans</option><option value="26a54">26 à 54 ans</option><option value="plus55">55 ans ou plus</option></select></label>
+      <label for="anciennete">Ancienneté dans l'entreprise<span class="val"><input id="anciennete" type="number" inputmode="numeric" min="0" max="540"><i>mois</i></span></label>
+      <label for="matelas">Réserve à ne jamais entamer<span class="val"><input id="matelas" type="number" inputmode="decimal" min="0" max="24" step="0.5"><i>mois</i></span></label>
+      <label for="conges">Congés restant à payer au départ<span class="val"><input id="conges" type="number" inputmode="numeric" min="0" max="80"><i>jours</i></span></label>
+      <label for="supra">Indemnité négociée en plus du minimum légal<span class="val"><input id="supra" type="number" inputmode="numeric" min="0" max="300000" step="100"><i>€</i></span></label>
+      <label for="frais">Frais de l'activité par mois<span class="val"><input id="frais" type="number" inputmode="numeric" min="0" max="20000" step="10"><i>€</i></span></label>
+      <label for="preavis">Préavis en cas de démission<span class="val"><input id="preavis" type="number" inputmode="numeric" min="0" max="6"><i>mois</i></span></label>
+    </div></details>
+    <div class="actions"><button type="reset" class="nu">Remettre l'exemple</button></div>
+    <p class="petit">Les chiffres affichés au départ sont un exemple. Les vôtres restent dans votre navigateur, rien n'est envoyé.</p>
+  </form>
+</section>
+
+<section class="band" aria-labelledby="hv">
+  <h2 id="hv">Quatre façons de partir, quatre dates</h2>
+  <p>Choisissez une ligne pour la voir sur la feuille et sur la courbe.</p>
+  <div class="voies" id="voies" role="radiogroup" aria-labelledby="hv"></div>
+  <p class="petit" id="erreur"></p>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="hg">
+  <h2 id="hg">Votre argent, mois par mois</h2>
+  <p id="legende"></p>
+  <div class="graphe"><svg id="g" role="img" aria-label="Épargne restante mois par mois selon la façon de partir" tabindex="0"></svg><div id="bulle" hidden></div></div>
+  <details><summary>Voir le tableau de la voie choisie</summary><div class="scroll"><table id="t"></table></div></details>
+  <div class="actions"><button id="copier" type="button">Copier le résumé</button><span class="petit" id="copie" role="status"></span></div>
+</section>
+
+<section class="band champ" aria-labelledby="hd">
+  <h2 id="hd">Et si ça se passe moins bien&nbsp;?</h2>
+  <div class="trois" id="stress"></div>
+</section>
+
+<section class="band" aria-labelledby="hc">
+  <h2 id="hc">Avant de signer quoi que ce soit</h2>
+  <ol class="deux">
+    <li><b>La rupture conventionnelle se négocie.</b> Votre employeur peut la refuser, et même ne pas répondre. Comptez 15 jours calendaires de rétractation, puis 15 jours ouvrables d'homologation.</li>
+    <li><b>Une démission ordinaire n'ouvre pas de droit au chômage.</b> L'exception prévue pour un projet de reconversion demande notamment cinq ans de travail sans interruption et un conseil en évolution professionnelle avant de démissionner.</li>
+    <li><b>Pour le chômage en capital (Arce), l'ordre compte.</b> Fin du contrat, inscription à France Travail, puis seulement création de l'entreprise. Demandez ensuite l'Acre à l'Urssaf dans les 60 jours.</li>
+    <li><b>Relisez votre contrat.</b> Une clause d'exclusivité ou de non-concurrence peut changer vos plans.</li>
+    <li><b>Mettez l'impôt de côté.</b> L'allocation, le capital et le chiffre d'affaires sont imposables, et ce simulateur ne retire pas l'impôt dû après le départ.</li>
+  </ol>
+  <p><a href="avant-ou-apres.html">Lire : faut-il créer sa micro-entreprise avant ou après la rupture ?</a></p>
+  <div class="note"><b>Une estimation, pas une décision de France Travail.</b> Avant de partir, faites confirmer vos droits par votre conseiller et refaites le calcul avec le <a href="https://chomage-independant.francetravail.fr/">simulateur officiel de France Travail</a>.</div>
+</section>
+</main>
+<footer class="band"><b>Dernier lundi</b><p>Barèmes vérifiés le 22 décembre 2026. <a href="methode.html">Méthode, limites et sources</a>. Aucun cookie, aucun suivi.</p></footer>
+<script src="moteur.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
