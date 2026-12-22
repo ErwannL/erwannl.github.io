@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Pen: your French builder’s quote, marked out of 20</title>
+<meta name="description" content="Paste a French devis. Red Pen checks the sums, the VAT, the legal mentions and the company number, and marks it out of 20.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/playwrite.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#paper">Red Pen</a>
+  <nav aria-label="Page"><a href="#letter-block">French letter</a><a href="#dates">Dates</a><a href="#assistant">Assistant</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>Your French builder’s quote, marked out of 20.</h1>
+    <div class="intro-side">
+      <p>Paste a <i lang="fr">devis</i>. Red Pen redoes the sums, checks the VAT and the legal mentions, and looks the company up in the State’s register.</p>
+      <button class="primary" id="open-paste" type="button">Mark my quote</button>
+    </div>
+  </section>
+
+  <div class="tools">
+    <div class="samples" role="group" aria-label="Examples">
+      <span>Examples</span>
+      <button type="button" data-sample="roof" aria-pressed="false">Roof</button>
+      <button type="button" data-sample="boiler" aria-pressed="false">Boiler</button>
+      <button type="button" data-sample="bathroom" aria-pressed="false">Bathroom</button>
+      <button type="button" id="restore" hidden>Back to my quote</button>
+      <button type="button" id="erase" hidden>Erase my quote</button>
+    </div>
+    <div class="answers">
+      <label><input type="checkbox" id="at-home"> I’d sign at home</label>
+      <label id="urgent-label" hidden><input type="checkbox" id="urgent"> Urgent repair I asked for</label>
+      <label>Home <select id="age"><option value="unsure">age unknown</option><option value="old">over 2 years old</option><option value="new">2 years old or less</option></select></label>
+    </div>
+  </div>
+
+  <section class="paper" id="paper" aria-label="The marked quote">
+    <div class="copy-head">
+      <div class="mark" id="mark-block" role="img">
+        <svg viewBox="0 0 200 150" aria-hidden="true"><path pathLength="1" d="M158 30C120 4 52 10 26 48c-24 36 0 78 58 86 60 8 104-20 104-60 0-38-42-62-96-58"/></svg>
+        <span class="mark-text"><b id="mark">0</b><span>/20</span></span>
+      </div>
+      <div class="verdict">
+        <p class="remark" id="remark"></p>
+        <p id="tally"></p>
+        <p id="overcharge" class="over" hidden></p>
+        <p id="example-tag" class="example">Example. The people and companies are made up.</p>
+      </div>
+    </div>
+    <ol class="sheet" id="sheet"></ol>
+    <div id="missing-block" class="absent" hidden>
+      <h2>Not on the quote</h2>
+      <ul id="missing"></ul>
+    </div>
+    <p class="fine" id="fine"></p>
+  </section>
+
+  <div class="after">
+    <section class="letter-block" id="letter-block">
+      <div class="bar"><h2>Send this back, in French</h2><span><span id="copied" role="status"></span><button type="button" id="copy">Copy letter</button></span></div>
+      <pre id="letter" lang="fr"></pre>
+    </section>
+    <div class="side">
+      <section>
+        <h2>Who is asking?</h2>
+        <div id="company" class="company"></div>
+      </section>
+      <section id="dates">
+        <h2>Signed at home?</h2>
+        <p>No payment for 7 days, and 14 days to change your mind.</p>
+        <label class="date">Signed on <input type="date" id="signed-on"></label>
+        <p id="date-error" class="error" role="alert"></p>
+        <dl id="dates-out"></dl>
+      </section>
+    </div>
+  </div>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask about this quote</h2>
+    <p>The assistant reads the marked copy above, looks up companies and explains any note. It works in your language.</p>
+    <p class="assistant-note">Your messages and the marked quote go to the AI provider you choose in the settings below. Client names, phones, e-mails and bank numbers that Red Pen recognises are hidden first. You confirm before anything is erased.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Red Pen can’t tell you if a price is fair, and it isn’t legal advice. A low mark means “ask”, not “fraud”.</p>
+  <p>Your quote stays in this tab. Only the company number is sent, to the State’s register, unless you use the assistant.</p>
+  <p>Made by <a href="https://erwannl.github.io/">Erwann Laplante</a>.</p>
+</footer>
+
+<dialog id="paste" aria-labelledby="paste-title">
+  <form id="paste-form">
+    <h2 id="paste-title">Your quote</h2>
+    <label for="paste-text">Paste its text, prices included</label>
+    <textarea id="paste-text" rows="12" spellcheck="false" placeholder="SARL Dupont Toiture&#10;SIRET : …&#10;Nettoyage toiture   120 m2   18,00   2 160,00"></textarea>
+    <label class="file">or open a PDF <input type="file" id="pdf" accept="application/pdf"></label>
+    <label class="check"><input type="checkbox" id="paste-home"> The builder came to me, and I’d sign at home</label>
+    <p id="paste-error" class="error" role="alert"></p>
+    <div class="row-buttons"><button class="primary" id="paste-go" type="submit">Mark it</button><button type="button" id="close-paste">Close</button></div>
+  </form>
+</dialog>
+<dialog id="erase-ask" aria-labelledby="erase-title">
+  <h2 id="erase-title">Erase your quote?</h2>
+  <p>Red Pen forgets it. To see it again, you would have to paste it again.</p>
+  <div class="row-buttons"><button class="primary" id="erase-yes" type="button">Erase it</button><button type="button" id="erase-no">Keep it</button></div>
+</dialog>
+</body>
+</html>

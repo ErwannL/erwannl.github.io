@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "red_pen"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
