@@ -104,6 +104,12 @@ dialog textarea { width: 100%; font: 13.5px/22px var(--mono); resize: vertical; 
 .check { display: flex; gap: 10px; align-items: center; }
 .row-buttons { display: flex; gap: 18px; margin-top: 10px; }
 
+/* Between a phone and a wide screen, the red notes go under each line, so that prices are never cut off. */
+@media (max-width: 1180px) {
+  .row { grid-template-columns: 1fr; }
+  .notes { padding: 0 28px 0 88px; }
+}
+
 @media (max-width: 860px) {
   :root { --m: 34px; }
   .top, main, footer { width: calc(100% - 32px); }
