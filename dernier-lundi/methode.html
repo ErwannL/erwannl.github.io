@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Méthode et sources</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Barèmes, étapes de calcul, limites et sources officielles du simulateur Dernier lundi.">
+<link rel="canonical" href="https://erwannl.github.io/dernier-lundi/methode.html">
+<meta property="og:title" content="Méthode et sources">
+<meta property="og:description" content="Barèmes, étapes de calcul, limites et sources officielles du simulateur Dernier lundi.">
+<meta property="og:url" content="https://erwannl.github.io/dernier-lundi/methode.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="marque" href="index.html">Dernier lundi</a><nav><a href="avant-ou-apres.html">Créer sa micro avant ou après ?</a><a href="methode.html">Méthode et sources</a></nav></header>
+<main><section class="band champ"><h1>Méthode, limites et sources</h1><p>Chaque règle utilisée, avec son lien officiel, et ce que le simulateur laisse de côté.</p></section>
+<article class="band">
+<h2>Ce que fait le calcul</h2>
+<ol>
+<li>Il ajoute chaque mois à votre épargne ce que vous mettez de côté tant que vous êtes en CDI.</li>
+<li>À la fin du contrat, il ajoute l'indemnité légale de rupture (un quart de mois par année jusqu'à dix ans, un tiers ensuite), votre part négociée et vos congés non pris.</li>
+<li>Pendant les 24 mois suivants, il ajoute l'activité nette de cotisations et de frais, puis le chômage selon la voie, et retire vos dépenses.</li>
+<li>Il recommence pour chaque fin de mois, jusqu'à trois ans, et retient la première où votre réserve n'est jamais entamée.</li>
+</ol>
+<h2>Les barèmes utilisés</h2>
+<div class="scroll"><table class="texte"><thead><tr><th>Règle</th><th>Valeur</th><th>Source</th></tr></thead><tbody>
+<tr><td>Allocation par jour</td><td>Le plus élevé de 40,4 % du salaire journalier + 13,18 € et de 57 %, au moins 32,13 €, au plus 75 %</td><td><a href="https://www.unedic.org/la-reglementation/fiches-thematiques/allocation-d-aide-au-retour-a-l-emploi-are">Unédic, ARE</a> ; <a href="https://www.unedic.org/actualites/allocations-dassurance-chomage-pas-de-revalorisation-au-1er-juillet-2026">montants maintenus en juillet 2026</a></td></tr>
+<tr><td>Durée après rupture conventionnelle</td><td>15 mois au plus avant 55 ans, 20,5 mois ensuite, pour les fins de contrat depuis le 1er septembre 2026</td><td><a href="https://www.unedic.org/actualites/publication-de-la-circulaire-n2026-06-relative-a-la-reglementation-dassurance-chomage-applicable-depuis-le-1er-septembre-2026">Unédic, circulaire 2026-06</a></td></tr>
+<tr><td>Attente avant le premier versement</td><td>7 jours, plus les congés payés (30 jours au plus), plus l'indemnité négociée divisée par 111,8 (150 jours au plus)</td><td><a href="https://www.unedic.org/la-reglementation/fiches-thematiques/differe-dindemnisation-specifique-en-cas-dindemnites-supra-legales">Unédic, différé</a></td></tr>
+<tr><td>Chômage et micro créée après</td><td>Allocation moins 70 % du chiffre d'affaires après abattement (71, 50 ou 34 %), jusqu'à 60 % des droits</td><td><a href="https://www.unedic.org/la-reglementation/fiches-thematiques/cumul-allocation-salaire">Unédic, cumul</a></td></tr>
+<tr><td>Chômage et micro créée avant</td><td>Cumul entier si l'activité est «&nbsp;conservée&nbsp;», pas d'Arce</td><td><a href="https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/a-chaque-situation-son-allocatio/quelle-est-ma-situation-professi/je-reprends-une-activite-ou-une/je-cree-je-reprends-une-entrepri.html">France Travail</a></td></tr>
+<tr><td>Arce</td><td>60 % des droits, moins 3 %, en deux versements à six mois d'écart</td><td><a href="https://www.francetravail.fr/candidat/je-creereprends-une-entreprise/les-aides-financieres-creation-d/aide-a-la-reprise-et-a-la-creati.html">France Travail</a></td></tr>
+<tr><td>Cotisations de la micro</td><td>12,3 % vente, 21,2 % services artisanaux ou commerciaux, 25,6 % libéral, plus 0,1 à 0,3 % de formation</td><td><a href="https://www.autoentrepreneur.urssaf.fr/portail/accueil/sinformer-sur-le-statut/lessentiel-du-statut.html">Urssaf</a></td></tr>
+<tr><td>Acre depuis juillet 2026</td><td>9,3 %, 15,9 % ou 19,2 %, jusqu'à la fin du troisième trimestre civil suivant le début</td><td><a href="https://entreprendre.service-public.gouv.fr/vosdroits/F11677">Service Public</a></td></tr>
+<tr><td>Procédure et délais</td><td>15 jours calendaires, puis 15 jours ouvrables. Le calcul compte 45 jours au total</td><td><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F19030">Service Public</a></td></tr>
+</tbody></table></div>
+<h2>Ce que le calcul ne sait pas</h2>
+<ul>
+<li><b>L'impôt sur le revenu après le départ</b> n'est pas retiré. L'Arce, l'allocation et le chiffre d'affaires sont imposables.</li>
+<li>Les prélèvements sociaux sur la part d'indemnité au-delà du minimum légal ne sont pas retirés. Votre convention collective peut aussi prévoir mieux que le minimum.</li>
+<li>Il suppose un seul employeur à temps plein, sans période de chômage récente ni droits antérieurs.</li>
+<li>Pour la voie «&nbsp;avant&nbsp;», il suppose que France Travail reconnaît l'activité conservée.</li>
+<li>Les versements réels arrivent le mois suivant et peuvent être provisoires. Un matelas d'au moins deux mois couvre ce décalage.</li>
+<li>Pour les allocations supérieures à 92,57 € par jour, la baisse du septième mois n'est pas appliquée au capital.</li>
+<li>La cotisation foncière des entreprises et les professions libérales relevant de la Cipav ne sont pas prises en compte.</li>
+</ul>
+<h2>Vérifications</h2>
+<p>Le moteur est contrôlé avec les exemples chiffrés publiés par l'Unédic, France Travail et Service Public : allocation de 57 € pour un salaire journalier de 100 €, 28 jours d'attente, 17 jours indemnisés, capital de 12 432 €, indemnité de 6 333 €.</p>
+<h2>Vos données</h2>
+<p>Tout le calcul se fait dans votre navigateur. Vos chiffres y sont gardés pour votre prochaine visite, et «&nbsp;Remettre l'exemple&nbsp;» les efface. Le site n'envoie rien et ne dépose aucun cookie.</p></article></main>
+<footer class="band"><b>Dernier lundi</b><p>Barèmes vérifiés le 22 décembre 2026. <a href="methode.html">Méthode, limites et sources</a>. Aucun cookie, aucun suivi.</p></footer>
+</body>
+</html>
