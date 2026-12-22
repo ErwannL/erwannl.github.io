@@ -1,0 +1,82 @@
+{
+  "brand": "Red Pen",
+  "networks": [
+    {
+      "name": "red_pen",
+      "front_man": "examiner",
+      "hocon": "./red_pen.network.json",
+      "description": "I explain the marks on a French builder’s quote and check companies in the State’s register.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Why did this quote get this mark?",
+        "Is the company with SIREN 521 754 952 still open?",
+        "I signed at home on 18 December 2026. When can they take a deposit?",
+        "Is 18 euros a square metre a fair price for cleaning a roof?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "red_pen",
+    "front_man": "examiner",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1b2559"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "red_pen",
+        "front_man": "examiner",
+        "aliases": [
+          "red_pen",
+          "examiner"
+        ],
+        "url": "red_pen"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_marked_quote",
+      "get_french_letter",
+      "get_signing_dates",
+      "check_company",
+      "open_example",
+      "mark_quote_text",
+      "answer_question",
+      "erase_quote"
+    ]
+  }
+}
