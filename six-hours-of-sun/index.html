@@ -7,7 +7,7 @@
 <meta name="description" content="Drag the real sun across the sky, watch the shadows turn, and move the garden until every plant gets the light it needs. Free app for PICO OS 6.">
 <meta property="og:title" content="Six Hours of Sun">
 <meta property="og:description" content="A garden puzzle on a table in your room, for PICO OS 6.">
-<meta property="og:image" content="https://erwannl.github.io/six-hours-of-sun/edinburgh.jpg">
+<meta property="og:image" content="https://erwannl.github.io/six-hours-of-sun/toulon.jpg">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:'Instrument Serif';font-display:swap;src:url(/fonts/instrument-serif.woff2) format('woff2')}
@@ -20,7 +20,7 @@ h2{font:400 34px/1.2 'Instrument Serif',serif;margin:64px 0 16px}
 p{max-width:62ch;margin-top:18px}.lead{font-size:22px;color:#f4c854}
 a{color:#f4c854}a.get{display:inline-block;margin-top:32px;padding:15px 26px;border-radius:12px;background:#f4c854;color:#162e28;font-weight:600;text-decoration:none}
 a:focus-visible{outline:3px solid #f6f1e2;outline-offset:4px}
-.shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:56px}img{width:100%;height:auto;display:block;border-radius:12px}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:56px}img,video{width:100%;height:auto;display:block;border-radius:12px}video{margin-top:56px}
 ol{padding-left:22px}li{margin-top:10px}code{font-family:ui-monospace,Consolas,monospace;font-size:15px;overflow-wrap:anywhere;color:#dfe9c9}
 small{display:block;margin-top:14px;color:#b9c6b6;font-size:15px}
 </style>
@@ -31,10 +31,13 @@ small{display:block;margin-top:14px;color:#b9c6b6;font-size:15px}
 <p>Tomatoes need six hours of direct sun. Ferns want almost none. Drag the sun along its real path, watch the shadows turn, and move the garden until everybody is happy. Then step into it at full size, and look up at the sun you just moved.</p>
 <a class="get" href="six-hours-of-sun.apk" download>Download the APK (43 MB)</a>
 <small>Free, no account, no network. <a href="https://youtu.be/BBZFOG6Rl9g">The video</a> still shows the first version; a new one is coming.</small>
+<video src="step-in.mp4" poster="step-in.jpg" width="720" height="540" autoplay muted loop playsinline controls aria-label="The model on the table grows until the player stands in the garden at sunset"></video>
+<small>Stepping in, filmed in the PICO emulator.</small>
 <div class="shots">
-<img src="edinburgh.jpg" width="1200" height="800" alt="A model garden in Edinburgh with a stone house, a tree and two planted beds, next to a page that shows their hours of sun">
-<img src="toulon.jpg" width="1200" height="800" alt="The garden in Toulon at full size: tomatoes in the shade of the house, a shed, and a cat asleep on a bench">
-<img src="melbourne.jpg" width="1200" height="800" alt="The garden in Melbourne at full size, with tomatoes between a tree and a shed">
+<img src="toulon.jpg" width="1200" height="800" loading="lazy" alt="Sunset in the garden in Toulon at full size: ripe tomatoes under a tree, the house and the shed behind">
+<img src="rays.jpg" width="1200" height="800" loading="lazy" alt="Signs show who takes the sun from the tomatoes: the house from 7:15 to 16:05, the shed from 16:05 to sunset">
+<img src="rio.jpg" width="1200" height="800" loading="lazy" alt="A garden in Rio at full size, with sunflowers, and ferns that wilt in the sun">
+<img src="edinburgh.jpg" width="1200" height="800" loading="lazy" alt="A model garden in Edinburgh with a stone house, a tree and two planted beds, next to a page that shows their hours of sun">
 </div>
 <h2>Install</h2>
 <ol>
@@ -46,7 +49,7 @@ small{display:block;margin-top:14px;color:#b9c6b6;font-size:15px}
 <h2>Play</h2>
 <ol>
 <li>Point at the sun, hold the trigger and follow the dotted path. Or press Play the day.</li>
-<li>Drag the beds, the shed or the tree. Tap one to turn it.</li>
+<li>Drag the beds, the shed or the tree. Tap a bed to see who takes its sun, and again to turn it.</li>
 <li>When every plant is happy, go on to the next garden. There are twelve, and one of your own.</li>
 <li>Press Step into the garden to stand in it at full size. Pinch anywhere and drag to move the sun.</li>
 </ol>
