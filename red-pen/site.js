@@ -88,7 +88,19 @@ export class AssistantMount {
    */
   static maskOutgoing(engine) {
     const run = engine.runTurn.bind(engine);
-    engine.runTurn = (text, options) => run(AssistantMount.outgoing(text), options);
+    engine.runTurn = async (text, options) => {
+      const before = App.page.state.answered;
+      try {
+        return await run(AssistantMount.outgoing(text), options);
+      } catch (error) {
+        // A slow model can tick the notes and then run out of time. The work is done, so the
+        // page reports it in its own words instead of showing only an error.
+        const now = App.page.getOpenQuestions();
+        if (!now.ok || App.page.state.answered === before) throw error;
+        const list = (items) => items.map((e) => `- ${e.note}`).join("\n");
+        return {text: `The AI model didn't finish its answer, but the page is up to date. Here is the page's own list.\n\n**Answered by your builder**\n${list(now.answeredByTheBuilder)}\n\n**Still open, ${now.stillOpen.length} points. The first ones:**\n${list(now.stillOpen.slice(0, 4))}\n\nThe French letter above now asks only what is still open.`};
+      }
+    };
     const stream = engine.streamTurn.bind(engine);
     engine.streamTurn = (text, options) => {
       const turn = stream(AssistantMount.outgoing(text), options);
