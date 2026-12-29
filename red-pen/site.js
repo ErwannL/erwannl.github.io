@@ -3,6 +3,7 @@
 // The page needs the mount markup from assistant-section.html.
 import { App } from "./js/app.js";
 import { mask } from "./js/engine.js";
+import { SOURCES } from "./js/rules.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -137,6 +138,35 @@ export class AssistantMount {
     if (input) {
       input.placeholder = "Ask about the quote, or paste your builder's reply";
       input.setAttribute("aria-label", "Your message to the examiner");
+    }
+    const chat = document.querySelector("#ns-msgs");
+    if (chat) new MutationObserver(() => AssistantMount.linkSources(chat)).observe(chat, {childList: true, subtree: true});
+  }
+
+  /**
+   * Turn "[service-public.fr](https://…)", which the chat shows as plain text, into a link.
+   * Only the official pages that Red Pen itself cites become links, never another address.
+   *
+   * :param chat: The chat's list of messages.
+   */
+  static linkSources(chat) {
+    const known = new Set(Object.values(SOURCES).map((source) => source.url).filter(Boolean));
+    const walk = document.createTreeWalker(chat, NodeFilter.SHOW_TEXT), found = [];
+    while (walk.nextNode()) if (/\]\(https:/.test(walk.currentNode.data) && !walk.currentNode.parentElement.closest("a, pre, textarea")) found.push(walk.currentNode);
+    for (const node of found) {
+      const parts = node.data.split(/\[([^\][]{1,120})\]\((https:[^()\s]+)\)/);
+      if (!parts.some((part, i) => i % 3 === 2 && known.has(part))) continue;
+      const out = document.createDocumentFragment();
+      for (let i = 0; i < parts.length; i += 3) {
+        out.append(parts[i]);
+        if (i + 2 >= parts.length) continue;
+        if (known.has(parts[i + 2])) {
+          const link = document.createElement("a");
+          Object.assign(link, {href: parts[i + 2], textContent: parts[i + 1], target: "_blank", rel: "noopener"});
+          out.append(link);
+        } else out.append(`[${parts[i + 1]}](${parts[i + 2]})`);
+      }
+      node.replaceWith(out);
     }
   }
 
