@@ -56,10 +56,13 @@ export class Page {
   recordAnswers({answered = [], reopened = []} = {}) {
     if (!this.state.report) return {ok: false, reason: "Open a quote first."};
     const open = new Map(openQuestions(this.state.report).map((e) => [e.key, e]));
+    // One refused id must not undo the others: a small model would start again and run late.
     const unknown = [...answered, ...reopened].filter((k) => !open.has(k));
-    if (unknown.length) return {ok: false, reason: `No such question on this quote: ${unknown.join(", ")}. Read the open questions again.`};
-    const mistakes = answered.filter((k) => open.get(k).level === "wrong");
-    if (mistakes.length) return {ok: false, reason: `${mistakes.join(", ")}: this is a mistake printed on the quote. Only a corrected quote settles it.`};
+    const mistakes = answered.filter((k) => open.get(k)?.level === "wrong");
+    answered = answered.filter((k) => open.has(k) && !mistakes.includes(k));
+    reopened = reopened.filter((k) => open.has(k));
+    const refused = [unknown.length && `No such question on this quote: ${unknown.join(", ")}.`, mistakes.length && `${mistakes.join(", ")}: this is a mistake printed on the quote. Only a corrected quote settles it.`].filter(Boolean).join(" ");
+    if (refused && !answered.length && !reopened.length) return {ok: false, reason: refused};
     if (!answered.length && !reopened.length) return {ok: false, reason: "Say which questions were answered."};
     const next = new Set(this.state.answered);
     answered.forEach((k) => next.add(k));
@@ -68,7 +71,7 @@ export class Page {
     this.version++;
     this.draw(false);
     const now = this.getOpenQuestions();
-    return {ok: true, version: this.version, answered: now.answeredByTheBuilder.map((e) => e.id), stillOpen: now.stillOpen.map((e) => e.id)};
+    return {ok: true, version: this.version, answered: now.answeredByTheBuilder.map((e) => e.id), stillOpen: now.stillOpen.map((e) => e.id), ...(refused && {notTicked: refused})};
   }
 
   getOpenQuestions() {
