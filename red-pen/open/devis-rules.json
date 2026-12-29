@@ -1,0 +1,634 @@
+{
+ "name": "Open devis rules",
+ "licence": "MIT",
+ "checkedOn": "2026-12-29",
+ "rules": [
+  {
+   "id": "number",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "Every French business has a 9-digit SIREN or 14-digit SIRET. Without it you can't check who you are paying.",
+    "fr": "Sans SIREN ou SIRET, impossible de vérifier qui vous payez."
+   },
+   "ask": {
+    "en": "Please give me your company's SIRET number.",
+    "fr": "Pouvez-vous m'indiquer le numéro SIRET de votre entreprise ?"
+   },
+   "source": "https://annuaire-entreprises.data.gouv.fr/",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "number_bad",
+   "when": "a company number is printed",
+   "basis": "official source",
+   "why": {
+    "en": "SIREN and SIRET numbers contain a check digit. This one fails, so it is mistyped or made up.",
+    "fr": "Le SIRET contient une clé de contrôle. Celle-ci est fausse : erreur de frappe ou numéro inventé."
+   },
+   "ask": {
+    "en": "The SIRET number printed is not valid. Please give me the right one.",
+    "fr": "Le numéro SIRET indiqué n'est pas valide. Pouvez-vous me donner le bon ?"
+   },
+   "source": "https://annuaire-entreprises.data.gouv.fr/",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "register_none",
+   "when": "the register was asked",
+   "basis": "official source",
+   "why": {
+    "en": "The State's register has no visible company with this number. A few owners hide their record, so ask for a Kbis or registration extract.",
+    "fr": "Aucune entreprise visible avec ce numéro. Certains dirigeants masquent leur fiche : demandez un extrait d'immatriculation."
+   },
+   "ask": {
+    "en": "I can't find your company in the official register. Please send a recent registration extract.",
+    "fr": "Je ne trouve pas votre entreprise dans l'annuaire officiel. Pouvez-vous m'envoyer un extrait d'immatriculation récent ?"
+   },
+   "source": "https://annuaire-entreprises.data.gouv.fr/",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "register_closed",
+   "when": "the register was asked",
+   "basis": "official source",
+   "why": {
+    "en": "The register says this business has stopped trading. Don't sign or pay until this is explained.",
+    "fr": "Selon l'annuaire officiel, cette entreprise a cessé son activité. Ne signez rien avant une explication."
+   },
+   "ask": {
+    "en": "The official register says your company is closed. Please explain, and send an up-to-date document.",
+    "fr": "L'annuaire officiel indique que votre entreprise est fermée. Pouvez-vous me l'expliquer et m'envoyer un justificatif à jour ?"
+   },
+   "source": "https://annuaire-entreprises.data.gouv.fr/",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "register_name",
+   "when": "the register was asked",
+   "basis": "official source",
+   "why": {
+    "en": "The name on the quote is not the name behind this number. It may be a trading name. Ask.",
+    "fr": "Le nom du devis n'est pas celui lié à ce numéro. C'est peut-être un nom commercial. À demander."
+   },
+   "ask": {
+    "en": "The SIRET belongs to “…”. How is it linked to the name on the quote?",
+    "fr": "Le SIRET correspond à « … ». Quel est le lien avec le nom indiqué sur le devis ?"
+   },
+   "source": "https://annuaire-entreprises.data.gouv.fr/",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "register_trade",
+   "when": "the register was asked",
+   "basis": "official source",
+   "why": {
+    "en": null,
+    "fr": null
+   },
+   "ask": {
+    "en": "Your registered activity is not in building. Are you insured for this work?",
+    "fr": "Votre activité enregistrée n'est pas dans le bâtiment. Êtes-vous bien assuré pour ces travaux ?"
+   },
+   "source": "https://annuaire-entreprises.data.gouv.fr/",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "register_young",
+   "when": "the register was asked",
+   "basis": "official source",
+   "why": {
+    "en": "Not a fault: everyone starts somewhere. But ask for references and the insurance certificate.",
+    "fr": "Ce n'est pas une faute, mais demandez des références et l'attestation d'assurance."
+   },
+   "ask": {
+    "en": "Please give me two references from recent jobs.",
+    "fr": "Pouvez-vous me donner deux références de chantiers récents ?"
+   },
+   "source": "https://annuaire-entreprises.data.gouv.fr/",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "rge",
+   "when": "the quote mentions RGE",
+   "basis": "official source",
+   "why": {
+    "en": "RGE is the label that opens energy grants. The register lists who holds it, but it can be late. Ask for the certificate.",
+    "fr": "RGE est le label qui ouvre droit aux aides. L'annuaire officiel indique qui le détient."
+   },
+   "ask": {
+    "en": "You say you are RGE certified, but I don't see it in the register. Please send your current certificate.",
+    "fr": "Vous indiquez être certifié RGE, mais je ne le vois pas dans l'annuaire. Pouvez-vous m'envoyer votre certificat en cours de validité ?"
+   },
+   "source": "https://annuaire-entreprises.data.gouv.fr/",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "date",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "A quote must carry the date it was written.",
+    "fr": "Le devis doit porter sa date de rédaction."
+   },
+   "ask": {
+    "en": "Please date the quote.",
+    "fr": "Pouvez-vous dater le devis ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "client",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "A quote must name the client.",
+    "fr": "Le devis doit nommer le client."
+   },
+   "ask": {
+    "en": "Please put my name on the quote.",
+    "fr": "Pouvez-vous indiquer mon nom sur le devis ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "place",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "A quote must say where the work will be done.",
+    "fr": "Le devis doit indiquer le lieu d'exécution."
+   },
+   "ask": {
+    "en": "Please add the address of the work.",
+    "fr": "Pouvez-vous préciser l'adresse du chantier ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "address",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "A quote must give the company's name and address.",
+    "fr": "Le devis doit donner le nom et l'adresse de l'entreprise."
+   },
+   "ask": {
+    "en": "Please add your company's address.",
+    "fr": "Pouvez-vous indiquer l'adresse de votre entreprise ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "validity",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "A quote must say how long the price holds. That time is yours, to compare.",
+    "fr": "Le devis doit indiquer la durée de validité de l'offre. Ce temps sert à comparer."
+   },
+   "ask": {
+    "en": "How long is your offer valid?",
+    "fr": "Quelle est la durée de validité de votre offre ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "validity_short",
+   "when": "a validity under 3 days is printed",
+   "basis": "good practice",
+   "why": {
+    "en": "An offer that ends in hours leaves no time for a second quote.",
+    "fr": "Une offre de quelques heures ne laisse pas le temps d'un second devis."
+   },
+   "ask": {
+    "en": "Can you hold this price for 30 days while I compare?",
+    "fr": "Pouvez-vous maintenir ce prix 30 jours, le temps que je compare ?"
+   },
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "hourly",
+   "when": "repair, upkeep or labour is quoted",
+   "basis": "official source",
+   "why": {
+    "en": "For repair work, the hourly labour rate including VAT must be given.",
+    "fr": "Pour un dépannage, une réparation ou un entretien, le taux horaire TTC doit être indiqué."
+   },
+   "ask": {
+    "en": "What is your hourly labour rate including VAT, and how many hours do you expect?",
+    "fr": "Quel est votre taux horaire de main-d'œuvre TTC, et combien d'heures prévoyez-vous ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "travel",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "If travel is charged, the quote must show it.",
+    "fr": "S'il y a des frais de déplacement, le devis doit les indiquer."
+   },
+   "ask": {
+    "en": "Is there a travel charge on top?",
+    "fr": "Y a-t-il des frais de déplacement en plus ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "quote_cost",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "The document must say whether the quote itself is free or charged.",
+    "fr": "Le document doit indiquer si le devis est gratuit ou payant."
+   },
+   "ask": {
+    "en": "Please state that the quote is free.",
+    "fr": "Pouvez-vous préciser que le devis est gratuit ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "insurance",
+   "when": "always",
+   "basis": "official source",
+   "why": {
+    "en": "Work that affects a building's structure or use needs ten-year cover, and the certificate must come with the quote. Always ask for it.",
+    "fr": "Les artisans soumis à la décennale doivent indiquer l'assurance, l'assureur et la zone couverte. Demandez toujours l'attestation."
+   },
+   "ask": {
+    "en": "Please send your current ten-year insurance certificate, with the trades it covers.",
+    "fr": "Pouvez-vous m'envoyer votre attestation d'assurance décennale en cours de validité, avec les activités couvertes ?"
+   },
+   "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2034",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "insurance_part",
+   "when": "ten-year insurance is mentioned",
+   "basis": "official source",
+   "why": {
+    "en": "The insurance line should name the insurer and the area covered. The certificate must come with the quote.",
+    "fr": "La mention d'assurance doit donner l'assureur et la zone couverte."
+   },
+   "ask": {
+    "en": "Please name your insurer and the area covered, and send the certificate.",
+    "fr": "Pouvez-vous préciser le nom de votre assureur, la zone couverte, et m'envoyer l'attestation ?"
+   },
+   "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2034",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "waste",
+   "when": "building work is quoted",
+   "basis": "official source",
+   "why": {
+    "en": "Quotes for building work must say how waste is removed, how much is expected, where it goes and what that costs.",
+    "fr": "Les devis de travaux doivent indiquer l'enlèvement des déchets, leur quantité estimée, le lieu de collecte et le coût."
+   },
+   "ask": {
+    "en": "Please state how site waste is removed: estimated amount, where it goes and the cost.",
+    "fr": "Pouvez-vous préciser l'enlèvement des déchets du chantier : quantité estimée, lieu de dépôt et coût ?"
+   },
+   "source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041570415",
+   "checkedOn": null
+  },
+  {
+   "id": "row_sum",
+   "when": "a row was read for certain",
+   "basis": "arithmetic",
+   "why": {
+    "en": null,
+    "fr": null
+   },
+   "ask": {},
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "ht_sum",
+   "when": "every row was read for certain",
+   "basis": "arithmetic",
+   "why": {
+    "en": null,
+    "fr": null
+   },
+   "ask": {},
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat_sum",
+   "when": "a VAT line is printed",
+   "basis": "arithmetic",
+   "why": {
+    "en": null,
+    "fr": null
+   },
+   "ask": {},
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "ttc_sum",
+   "when": "totals are printed",
+   "basis": "arithmetic",
+   "why": {
+    "en": null,
+    "fr": null
+   },
+   "ask": {},
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "no_detail",
+   "when": "no priced row is found",
+   "basis": "official source",
+   "why": {
+    "en": "A quote must list each service and product with its quantity and unit price. If yours does, paste it again with one row per line.",
+    "fr": "Le devis doit détailler chaque prestation, en quantité et en prix unitaire."
+   },
+   "ask": {
+    "en": "Please list each service with its quantity and unit price.",
+    "fr": "Pouvez-vous détailler chaque prestation, avec la quantité et le prix unitaire ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "ht",
+   "when": "VAT applies",
+   "basis": "official source",
+   "why": {
+    "en": "The total must be shown before and after VAT.",
+    "fr": "La somme à payer doit figurer hors taxes et toutes taxes comprises."
+   },
+   "ask": {
+    "en": "Please show the total before VAT.",
+    "fr": "Pouvez-vous indiquer le total HT ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "ttc",
+   "when": "VAT applies",
+   "basis": "official source",
+   "why": {
+    "en": "The total must be shown before and after VAT. The second is what you pay.",
+    "fr": "La somme à payer doit figurer hors taxes et toutes taxes comprises."
+   },
+   "ask": {
+    "en": "Please show the total including VAT.",
+    "fr": "Pouvez-vous indiquer le total TTC ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat",
+   "when": "VAT applies",
+   "basis": "official source",
+   "why": {
+    "en": "The quote must show the VAT rate. A very small business may charge none, and then says so (“TVA non applicable”).",
+    "fr": "Le devis doit indiquer le taux de TVA, ou la mention « TVA non applicable »."
+   },
+   "ask": {
+    "en": "What VAT rate do you apply?",
+    "fr": "Quel taux de TVA appliquez-vous ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat_rate",
+   "when": "a VAT rate is printed",
+   "basis": "official source",
+   "why": {
+    "en": "Home work in mainland France is taxed at 5.5%, 10% or 20%.",
+    "fr": "En métropole, les travaux sont à 5,5 %, 10 % ou 20 %."
+   },
+   "ask": {
+    "en": "The VAT rate printed matches no current rate. Please correct it.",
+    "fr": "Le taux de TVA indiqué ne correspond à aucun taux en vigueur. Pouvez-vous le corriger ?"
+   },
+   "source": "https://bofip.impots.gouv.fr/bofip/1742-PGP.html",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat_franchise",
+   "when": "the quote says no VAT applies",
+   "basis": "official source",
+   "why": {
+    "en": "“TVA non applicable” means the business charges no VAT. It can't also add some.",
+    "fr": "« TVA non applicable » veut dire qu'aucune TVA n'est facturée."
+   },
+   "ask": {
+    "en": "The quote says no VAT applies, yet adds VAT. Which is right?",
+    "fr": "Le devis indique « TVA non applicable » mais ajoute de la TVA. Lequel est juste ?"
+   },
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat_boiler",
+   "when": "a gas or oil boiler is supplied at a reduced rate",
+   "basis": "official source",
+   "why": {
+    "en": "Since 1 March 2025, supplying and fitting one no longer gets a reduced rate. This quote uses 10%. Expect a dearer corrected quote.",
+    "fr": "Depuis le 1er mars 2025, sa fourniture et sa pose n'ont plus droit au taux réduit. Ce devis applique 10 %."
+   },
+   "ask": {
+    "en": "Since 1 March 2025, a gas or oil boiler is taxed at 20%. Please confirm the rate and the real total.",
+    "fr": "Depuis le 1er mars 2025, une chaudière gaz ou fioul relève de la TVA à 20 %. Pouvez-vous confirmer le taux et le total réel ?"
+   },
+   "source": "https://bofip.impots.gouv.fr/bofip/9417-PGP.html",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat_boiler_fuel",
+   "when": "a boiler with no stated fuel is at a reduced rate",
+   "basis": "official source",
+   "why": {
+    "en": "If it does, supplying and fitting it is taxed at 20%, not 10%. The quote doesn't say.",
+    "fr": "Si oui, sa fourniture et sa pose sont à 20 % de TVA. Le devis ne le précise pas."
+   },
+   "ask": {
+    "en": "What fuel does this boiler use? If gas or oil, shouldn't VAT be 20%?",
+    "fr": "Quel combustible utilise cette chaudière ? Si elle fonctionne au gaz ou au fioul, la TVA est-elle bien de 20 % ?"
+   },
+   "source": "https://bofip.impots.gouv.fr/bofip/9417-PGP.html",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat_new_home",
+   "when": "the home is 2 years old or less, except solar panels at 5.5%",
+   "basis": "official source",
+   "why": {
+    "en": "You said the home is newer. The normal rate is 20%, and you could be asked for the difference.",
+    "fr": "Vous avez indiqué un logement plus récent. Le taux normal est de 20 %, et la différence peut vous être réclamée."
+   },
+   "ask": {
+    "en": "My home is less than 2 years old. Does the reduced VAT rate really apply?",
+    "fr": "Mon logement a moins de 2 ans. Le taux réduit de TVA est-il bien applicable ?"
+   },
+   "source": "https://bofip.impots.gouv.fr/bofip/1742-PGP.html",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat_statement",
+   "when": "a reduced rate is used, over €1,000",
+   "basis": "official source",
+   "why": {
+    "en": "For the reduced rate, you certify on the quote or the invoice that the home and the work qualify. If it is untrue, you could owe the difference.",
+    "fr": "Pour le taux réduit, vous certifiez sur le devis ou la facture que le logement et les travaux y ont droit."
+   },
+   "ask": {
+    "en": "Please add the statement I must certify for the reduced VAT.",
+    "fr": "Pouvez-vous ajouter la mention que je dois certifier pour la TVA réduite ?"
+   },
+   "source": "https://bofip.impots.gouv.fr/bofip/1742-PGP.html",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "vat_high",
+   "when": "all work is at 20% in a home over 2 years old",
+   "basis": "official source",
+   "why": {
+    "en": "Improvement and upkeep in a home over 2 years old is often taxed at 10%. Some work and materials stay at 20%. Ask why.",
+    "fr": "Les travaux d'amélioration et d'entretien d'un logement de plus de 2 ans sont souvent à 10 %. Certains restent à 20 %."
+   },
+   "ask": {
+    "en": "My home is over 2 years old. Why is VAT 20% and not 10%?",
+    "fr": "Mon logement a plus de 2 ans. Pourquoi la TVA est-elle à 20 % et non à 10 % ?"
+   },
+   "source": "https://bofip.impots.gouv.fr/bofip/1742-PGP.html",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "lump",
+   "when": "a lump sum over €500 is at least 30% of the price",
+   "basis": "official source",
+   "why": {
+    "en": null,
+    "fr": null
+   },
+   "ask": {},
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "deposit_home",
+   "when": "signed at the client's home, not an urgent repair",
+   "basis": "official source",
+   "why": {
+    "en": "For a contract signed at your home, no payment may be taken for 7 days, not even a post-dated cheque. Urgent repairs you asked for are an exception.",
+    "fr": "Pour un contrat signé chez vous, aucun paiement avant 7 jours, même par chèque postdaté. Exception : le dépannage urgent que vous avez demandé."
+   },
+   "ask": {
+    "en": "As the contract is signed at my home, no payment can be asked for in the first 7 days. Please correct the deposit terms.",
+    "fr": "Le contrat étant signé à mon domicile, aucun paiement ne peut être demandé avant 7 jours. Pouvez-vous corriger les conditions d'acompte ?"
+   },
+   "source": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/faq-contrats-conclus-hors-etablissement-et-demarchage-domicile",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "deposit_high",
+   "when": "the deposit is over 40%",
+   "basis": "good practice",
+   "why": {
+    "en": "No law caps it, but the more you pay first, the less you hold if work stops. Ask for stages tied to progress.",
+    "fr": "Aucun plafond légal, mais plus vous payez tôt, moins vous êtes protégé. Demandez un paiement par étapes."
+   },
+   "ask": {
+    "en": "A 50% deposit is high. Would you accept 30%, then payments as work progresses?",
+    "fr": "L'acompte de 50 % est élevé. Acceptez-vous 30 %, puis des paiements selon l'avancement ?"
+   },
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "withdrawal",
+   "when": "signed at the client's home, not an urgent repair",
+   "basis": "official source",
+   "why": {
+    "en": "For a contract signed at your home, you must be told about the 14 days to withdraw and get the form. If not, the 14 days can last up to 12 months longer.",
+    "fr": "Pour un contrat signé chez vous, le professionnel doit vous informer du délai de 14 jours et fournir le formulaire. Sinon, le délai est prolongé de 12 mois."
+   },
+   "ask": {
+    "en": "Please attach the information on my 14-day right to withdraw, and the form.",
+    "fr": "Pouvez-vous joindre l'information sur le droit de rétractation de 14 jours et le formulaire ?"
+   },
+   "source": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/faq-contrats-conclus-hors-etablissement-et-demarchage-domicile",
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "pressure",
+   "when": "the offer pushes to sign at once",
+   "basis": "good practice",
+   "why": {
+    "en": "A discount that dies tonight is a sales trick. Good builders let you compare.",
+    "fr": "Une remise qui expire ce soir est une technique de vente. Un bon artisan vous laisse comparer."
+   },
+   "ask": {
+    "en": "I won't sign the same day. Does the discount still hold while I compare?",
+    "fr": "Je ne signerai pas le jour même. La remise reste-t-elle valable le temps que je compare ?"
+   },
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "iban_bad",
+   "when": "an IBAN is printed",
+   "basis": "arithmetic",
+   "why": {
+    "en": "Bank account numbers carry a check digit. This one fails. Don't pay.",
+    "fr": "L'IBAN contient une clé de contrôle. Celle-ci est fausse. Ne payez pas."
+   },
+   "ask": {
+    "en": "The IBAN printed is not valid. Please send bank details in the company's name.",
+    "fr": "L'IBAN indiqué n'est pas valide. Pouvez-vous m'envoyer un RIB au nom de l'entreprise ?"
+   },
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "iban_abroad",
+   "when": "an IBAN is printed",
+   "basis": "good practice",
+   "why": {
+    "en": "Legal in the euro area, but unusual for a local builder. Call the company on a number you found yourself.",
+    "fr": "C'est légal dans la zone euro, mais rare pour un artisan local. Appelez l'entreprise à un numéro trouvé par vous-même."
+   },
+   "ask": {
+    "en": "Please send French bank details in the company's name.",
+    "fr": "Pouvez-vous m'envoyer un RIB français au nom de l'entreprise ?"
+   },
+   "source": null,
+   "checkedOn": "2026-12-29"
+  },
+  {
+   "id": "arrhes",
+   "when": "the quote says arrhes",
+   "basis": "official source",
+   "why": {
+    "en": "With arrhes you can still walk away and lose only that money. If the builder backs out, they owe you double. An acompte binds you both.",
+    "fr": "Avec des arrhes, vous pouvez renoncer en les perdant. Si l'artisan renonce, il vous rend le double. L'acompte engage les deux."
+   },
+   "ask": {},
+   "source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31144",
+   "checkedOn": "2026-12-29"
+  }
+ ]
+}

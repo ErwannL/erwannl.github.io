@@ -5,15 +5,19 @@
       "name": "red_pen",
       "front_man": "examiner",
       "hocon": "./red_pen.network.json",
-      "description": "I explain the marks on a French builder’s quote and check companies in the State’s register.",
+      "description": "I check French builders’ quotes: sums, VAT, required mentions, the company and the dates that protect you. I explain each mark and help you answer the builder in French.",
       "tags": [
-        "agentified-website"
+        "agentified-website",
+        "consumer-protection",
+        "france",
+        "home-renovation",
+        "document-check"
       ],
       "sample_queries": [
         "Why did this quote get this mark?",
         "Is the company with SIREN 521 754 952 still open?",
         "I signed at home on 18 December 2026. When can they take a deposit?",
-        "Is 18 euros a square metre a fair price for cleaning a roof?"
+        "My builder replied. What is still open?"
       ]
     }
   ],
@@ -26,7 +30,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only."
+    "note": "Any site may call Red Pen's shared reads through bridge/: mark_quote_text, check_company, get_signing_dates and get_quote_rules. See open/."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -70,6 +74,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_marked_quote",
+      "get_open_questions",
+      "record_builder_answers",
       "get_french_letter",
       "get_signing_dates",
       "check_company",

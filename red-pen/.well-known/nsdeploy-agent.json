@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "red_pen",
+  "front_man": "examiner",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

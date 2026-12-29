@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open devis rules: check a French builder’s quote from your own site</title>
+<meta name="description" content="The rules behind Red Pen as open data, a checker with no dependency, and four reads that any agentic site can call.">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .open { padding-bottom: 40px; }
+  .open h1 { font-size: clamp(32px, 4.4vw, 52px); max-width: 18ch; }
+  .open h2 { font-size: 27px; line-height: 34px; margin: 52px 0 12px; }
+  .open p, .open ul { max-width: 70ch; }
+  .open .lead { margin-top: 18px; }
+  .open pre { background: var(--paper); padding: 18px 22px; overflow-x: auto; font: 14px/23px var(--mono); margin: 14px 0; }
+  .open code { font-family: var(--mono); font-size: .88em; }
+  .open textarea { width: 100%; background: var(--paper); border: 1px solid var(--soft); border-radius: 4px; padding: 12px; font: 13.5px/22px var(--mono); }
+  .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .try .primary { margin-top: 12px; }
+  .result { background: var(--paper); padding: 20px 24px; min-height: 120px; }
+  .result b { font: 34px/1.5 "Playwrite", cursive; color: var(--red); }
+  .result li { margin-bottom: 8px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: var(--paper); font-size: 16px; line-height: 23px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); min-width: 170px; }
+  @media (max-width: 860px) { .try { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="top"><a class="name" href="../">Red Pen</a><nav aria-label="Page"><a href="#try">Try it</a><a href="#call">Call it</a><a href="#rules">Rules</a></nav></header>
+<main class="open">
+  <h1>French quote rules, open to every site.</h1>
+  <p class="lead">Do you run a property, relocation or insurance site for people in France? Your page or your site’s agent can check a builder’s quote with the same rules as Red Pen. No key, no account, no server.</p>
+
+  <h2 id="try">Try it</h2>
+  <div class="try">
+    <form id="form"><textarea id="text" rows="14" spellcheck="false" aria-label="The quote’s text"></textarea><button class="primary" type="submit">Check this text</button></form>
+    <div class="result" id="result" role="status"></div>
+  </div>
+  <pre>import {check} from "https://erwannl.github.io/red-pen/open/check.js";
+const report = await check(text, {signedAtHome: true});
+// report.mark, report.notes, report.letterInFrench, report.letterInEnglish</pre>
+  <p>The text is read in the visitor’s browser. Only the company number is sent, to the French State’s open register. When a row can’t be read for certain, the checker says so and calls nothing wrong.</p>
+
+  <h2 id="call">Call it from another agentic site</h2>
+  <p>Red Pen’s bridge shares four reads with every origin: <code>mark_quote_text</code>, <code>check_company</code>, <code>get_signing_dates</code> and <code>get_quote_rules</code>. In your network, give one of your agents this tool, and list the origin in your manifest:</p>
+  <pre>"tools": ["https://erwannl.github.io/red-pen/red_pen"]      // your network
+"allowed_peers": ["https://erwannl.github.io"]              // your agent-manifest.json</pre>
+  <p>Your visitor sees a consent card before the first call. Ask for the quote without the client’s name.</p>
+
+  <h2 id="rules">The rules</h2>
+  <p>Take them as <a href="devis-rules.json">devis-rules.json</a>, with <a href="tests.json">38 made-up quotes</a> to test your own reader. The code and rules are under the <a href="LICENSE">MIT licence</a>.</p>
+  <div class="scroll"><table><thead><tr><th>Applies when</th><th>Why it matters</th><th>What to ask</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<footer><p>Red Pen can’t tell you if a price is fair, and it isn’t legal advice.</p></footer>
+<script type="module">
+import {check, rules} from "./check.js";
+const $ = (id) => document.getElementById(id);
+const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
+$("text").value = `SARL TOITURE PRESTIGE SUD (made up)
+12 avenue des Pins 13008 MARSEILLE
+SIRET : 000 000 026 00013
+Date : 14/12/2026
+Client : Mme Harper
+
+Nettoyage toiture        120 m2   18,00   2 160,00
+Traitement hydrofuge     120 m2   24,50   3 240,00
+Remise commerciale                         -200,00
+
+Total HT                                  5 200,00
+TVA 10 %                                    520,00
+Total TTC                                 5 720,00
+Acompte de 50 % à la signature`;
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const r = await check($("text").value, {signedAtHome: true}), box = $("result");
+  if (!r.ok) return box.replaceChildren(el("p", r.reason));
+  const list = el("ul");
+  for (const n of r.notes) list.append(el("li", `${n.line ? `Line ${n.line}: ` : ""}${n.note}`));
+  box.replaceChildren(el("b", r.mark), el("p", r.remark), list);
+});
+for (const r of rules()) {
+  const tr = el("tr"), src = el("td");
+  if (r.source) { const a = el("a", new URL(r.source).hostname.replace(/^www\./, "")); a.href = r.source; src.append(a); } else src.textContent = r.basis;
+  tr.append(el("td", r.when), el("td", r.why.en || "The printed sum differs from the one worked out from the quote's own numbers."), el("td", r.ask.en || "Ask for a corrected quote."), src);
+  $("rows").append(tr);
+}
+$("form").requestSubmit();
+</script>
+</body>
+</html>
