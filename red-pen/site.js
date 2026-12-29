@@ -2,6 +2,7 @@
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
 import { App } from "./js/app.js";
+import { mask } from "./js/engine.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -20,7 +21,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Ask me about any red note, a company number, or the dates that protect you after signing. You can also paste a quote here.";
+  static GREETING = "I marked the quote above. Ask me about any red note, a company number, or the dates that protect you after signing. When your builder replies, paste the reply here: I will tell you what is still open.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -54,15 +55,20 @@ export class AssistantMount {
         sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
       });
       AssistantMount.engine = booted.engine;
+      AssistantMount.maskOutgoing(booted.engine);
+      AssistantMount.dress();
+      App.page.assistant = { ready: () => !AssistantMount.needsKey(booted.engine), send: AssistantMount.send };
       AssistantMount.defaultReview = booted.engine.onActionConfirm;
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
-      if (!needsKey) {
+        ? "To chat, connect an AI below. OpenRouter has a free one. The buttons above work without it."
+        : "The examiner is ready.";
+      if (needsKey) {
+        AssistantMount.offerFreeModel();
+      } else {
         AssistantMount.greet();
       }
       return booted.engine;
@@ -72,6 +78,67 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * Hide names, streets, phones, e-mails and bank numbers in what the visitor types or
+   * pastes, before it reaches the AI provider. The chat still shows what they typed.
+   *
+   * :param engine: The runtime's engine.
+   */
+  static maskOutgoing(engine) {
+    const run = engine.runTurn.bind(engine);
+    engine.runTurn = (text, options) => run(mask(text), options);
+    const stream = engine.streamTurn.bind(engine);
+    engine.streamTurn = (text, options) => {
+      const turn = stream(mask(text), options);
+      const steer = turn.steer?.bind(turn);
+      if (steer) {
+        turn.steer = (more) => steer(mask(more));
+      }
+      return turn;
+    };
+  }
+
+  /**
+   * Put the page's own words on the runtime's panels.
+   */
+  static dress() {
+    const input = document.querySelector("#ns-input");
+    if (input) {
+      input.placeholder = "Ask about the quote, or paste your builder's reply";
+      input.setAttribute("aria-label", "Your message to the examiner");
+    }
+  }
+
+  /**
+   * Show one clear button for the free model. It presses the runtime's own Connect
+   * button, which sends the visitor to OpenRouter to approve a key.
+   */
+  static offerFreeModel() {
+    const connect = document.querySelector("#ns-connect-openrouter");
+    const button = document.querySelector("#connect-free");
+    if (connect && button) {
+      button.hidden = false;
+      button.addEventListener("click", () => connect.click());
+    }
+  }
+
+  /**
+   * Send a question from a note on the paper to the chat, and show the chat.
+   *
+   * :param text: The question.
+   */
+  static send(text) {
+    const input = document.querySelector("#ns-input");
+    const button = document.querySelector("#ns-send");
+    if (!input || !button) {
+      return;
+    }
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector("[data-ns-slot=chat]").scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+    input.value = text;
+    button.click();
   }
 
   /**

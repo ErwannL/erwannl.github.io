@@ -10,7 +10,7 @@ const object = (properties, required = Object.keys(properties)) => ({type: "obje
 export function registerActions(actions) {
   actions.register({
     name: "get_marked_quote", effect: "read", inputSchema: none,
-    description: "Read the quote now on the page: mark out of 20, every note with its reason and official source, totals, the company's record and today's date. Call it before answering about the quote, and again each turn: the visitor can change the page.",
+    description: "Read the quote now on the page: mark out of 20, every note with its id, reason and official source, totals, the company's record and today's date. Call it before answering about the quote, and again each turn: the visitor can change the page.",
     execute: () => page().getState(),
   });
   actions.register({
@@ -29,9 +29,24 @@ export function registerActions(actions) {
     execute: ({date}) => Page.dates(date),
   });
   actions.register({
-    name: "get_french_letter", effect: "read", inputSchema: none,
-    description: "Read the French letter that asks the builder for everything marked on the current quote. Red Pen does not send it: the visitor copies it.",
-    execute: () => page().getLetter(),
+    name: "get_open_questions", effect: "read", inputSchema: none,
+    description: "List the questions still open with the builder, each with its id, French text and English text, and those the builder has already answered.",
+    execute: () => page().getOpenQuestions(),
+  });
+  actions.register({
+    name: "record_builder_answers", effect: "write",
+    inputSchema: object({
+      answered: {type: "array", maxItems: 40, items: {type: "string", minLength: 2, maxLength: 40}, description: "Ids from website_get_open_questions that the builder's message really answers."},
+      reopened: {type: "array", maxItems: 40, items: {type: "string", minLength: 2, maxLength: 40}, description: "Ids to open again."},
+    }, []),
+    description: "Tick on the page the questions the builder has answered. They leave the next letter. A mistake in the sums can't be ticked: it needs a corrected quote.",
+    execute: (args) => page().recordAnswers(args),
+  });
+  actions.register({
+    name: "get_french_letter", effect: "read",
+    inputSchema: object({only: {type: "array", maxItems: 40, items: {type: "string", minLength: 2, maxLength: 40}, description: "Leave out to ask everything still open. Otherwise the ids to keep."}}, []),
+    description: "Read the letter to the builder, in French and in English. It asks only what is still open. The page writes every sentence and amount. Red Pen does not send it: the visitor copies it.",
+    execute: (args) => page().getLetter(args),
   });
   actions.register({
     name: "open_example", effect: "write",

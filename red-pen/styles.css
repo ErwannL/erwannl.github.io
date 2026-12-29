@@ -6,7 +6,7 @@
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--desk); color: var(--ink); font: 17px/28px "Familjen", system-ui, sans-serif; }
 h1, h2, p { margin: 0; }
 a { color: inherit; text-underline-offset: 3px; }
@@ -50,22 +50,40 @@ input[type=checkbox] { accent-color: var(--red); width: 18px; height: 18px; }
 .mark-text { font-family: "Playwrite", cursive; line-height: 1; white-space: nowrap; transform: rotate(-5deg); }
 .mark-text b { font-size: 50px; font-weight: 400; }
 .mark-text span { font-size: 25px; }
+.mark-text b.half { font-size: 37px; }
+.mark-text b.half + span { font-size: 21px; }
 .remark { font: 25px/46px "Playwrite", cursive; color: var(--red); padding-bottom: 10px; }
 .over { font-weight: 700; color: var(--red); }
-.example { color: var(--soft); }
+.example, .how { color: var(--soft); }
+.remark:focus { outline: none; }
 .sheet { list-style: none; margin: var(--u) 0 0; padding: 0; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 34%); min-height: var(--u); }
 .ink { font: 13.5px/28px var(--mono); white-space: pre; overflow: hidden; text-overflow: ellipsis; padding: 0 12px 0 88px; }
 .struck, .queried { text-decoration: underline 2px var(--red); text-underline-offset: 6px; text-decoration-skip-ink: none; }
 .queried { text-decoration-style: dashed; }
 .notes { padding-right: 28px; }
-.note summary { font: 14px/28px "Playwrite", cursive; color: var(--red); cursor: pointer; list-style: none; }
+.note summary { font: 15px/28px "Playwrite", cursive; color: var(--red); cursor: pointer; list-style: none; }
 .note summary::-webkit-details-marker { display: none; }
 .note summary::before { content: "×"; display: inline-block; width: 22px; font: 700 19px/1 "Familjen", sans-serif; }
 .note.ask summary::before { content: "?"; }
 .note.missing summary::before { content: "+"; }
 .note summary:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-.note p { background: var(--paper); border-left: 2px solid var(--red); padding: 4px 14px 8px; margin: 0 0 6px 6px; font-size: 16px; line-height: 23px; }
+.note summary::after { content: "+"; font: 700 17px/1 "Familjen", sans-serif; margin-left: 8px; opacity: .75; }
+.note[open] summary::after { content: "–"; }
+.note.info summary { color: var(--soft); }
+.note.info summary::before { content: "i"; }
+.note.done summary { color: #2f6b3c; }
+.note.done summary::before { content: "✓"; }
+.print { font: 600 16px/1 "Familjen", sans-serif; letter-spacing: .02em; }
+.seen { font: 600 14px/1 "Familjen", sans-serif; }
+.why { background: var(--paper); border-left: 2px solid var(--red); padding: 4px 14px 8px; margin: 0 0 6px 6px; font-size: 16px; line-height: 23px; }
+.why p { margin: 0 0 8px; }
+.why .ask-head { font-weight: 700; margin-bottom: 2px; }
+.why .ask-fr { margin-bottom: 2px; }
+.why .ask-en { color: var(--soft); }
+.note-buttons { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.note-buttons button { background: none; border: 0; border-bottom: 2px solid var(--red); padding: 6px 0; font-weight: 600; cursor: pointer; }
+.note-buttons button:hover { border-color: var(--ink); }
 .absent { padding: var(--u) 40px 0 88px; }
 .absent h2 { font-size: 20px; line-height: 28px; }
 .absent ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
@@ -84,6 +102,7 @@ input[type=checkbox] { accent-color: var(--red); width: 18px; height: 18px; }
 .after h2, .assistant > h2 { font-size: 27px; line-height: 34px; letter-spacing: -.01em; font-weight: 600; }
 .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .bar button { color: var(--red); }
+.letter-note { color: var(--soft); margin-top: 12px; max-width: 62ch; }
 #letter { margin: 14px 0 0; background: var(--paper); padding: 26px 30px; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .side { display: grid; gap: 44px; align-content: start; }
 .side section > :not(h2) { margin-top: 8px; }
@@ -99,7 +118,12 @@ footer { padding: 40px 0 60px; color: var(--soft); }
 dialog { border: 0; border-radius: 6px; color: var(--ink); padding: 28px; width: min(680px, 100% - 32px); }
 dialog::backdrop { background: rgb(27 37 89 / .5); }
 dialog h2 { font-size: 25px; }
-dialog form { display: grid; gap: 12px; }
+dialog form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.file { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-weight: 600; }
+.file input { max-width: 100%; font-weight: 400; }
+.file input::file-selector-button { background: var(--ink); color: #fff; border: 0; border-radius: 4px; padding: 10px 18px; margin-right: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.pdf-name:empty { display: none; }
+.date-note { color: var(--soft); margin-top: 12px; }
 dialog textarea { width: 100%; font: 13.5px/22px var(--mono); resize: vertical; }
 .check { display: flex; gap: 10px; align-items: center; }
 .row-buttons { display: flex; gap: 18px; margin-top: 10px; }
@@ -119,6 +143,7 @@ dialog textarea { width: 100%; font: 13.5px/22px var(--mono); resize: vertical; 
   .copy-head { padding: 0 16px 0 34px; gap: 14px; }
   .mark { width: 132px; height: 100px; }
   .mark-text b { font-size: 32px; } .mark-text span { font-size: 17px; }
+  .mark-text b.half { font-size: 24px; } .mark-text b.half + span { font-size: 14px; }
   .remark { font-size: 18px; line-height: 34px; padding-bottom: 8px; }
   .answers { gap: 0 20px; }
   .row { grid-template-columns: 1fr; }
@@ -230,6 +255,45 @@ body > dialog button { margin-right: 8px; }
 .assistant > p { max-width: 74ch; margin-top: 8px; }
 .assistant-note, #assistant-status { color: var(--soft); }
 #agent-app { --ns-font: "Familjen", system-ui, sans-serif; --ns-fg: #1b2559; --ns-primary: #1b2559; --ns-accent: #cf1f2e; --ns-border: #c9c6ea; --ns-msgbg: #eef0f9; --ns-muted: #5a6188; }
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 600px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 460px; }
 body > dialog h2 { font-family: "Familjen", system-ui, sans-serif; }
 .assistant-review { font-family: "Familjen", system-ui, sans-serif; }
+
+/* The assistant sits on the same exercise paper as the quote. */
+.quick { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 18px; }
+.quick button { background: var(--paper); border: 0; border-bottom: 2px solid var(--red); padding: 10px 16px; font-weight: 600; cursor: pointer; }
+.quick button:hover { background: #f6f5fd; }
+#connect-free { margin-top: 14px; }
+.quick-answer { background: var(--paper); border-left: 2px solid var(--red); padding: 14px 20px; margin-top: 14px; max-width: 74ch; }
+.quick-answer .quick-how { color: var(--soft); margin-top: 8px; }
+.assistant-note { font-size: 16px; line-height: 24px; }
+#agent-app .ns-title { font: 18px/1.7 "Playwrite", cursive; color: var(--red); }
+#agent-app .ns-chat { border-radius: 0; border: 0; box-shadow: 0 24px 50px -30px rgb(27 37 89 / .45); }
+#agent-app .ns-msgs {
+  padding: 28px 24px 14px 88px; background-color: var(--paper);
+  background-image: linear-gradient(90deg, transparent 63px, var(--margin) 63px, var(--margin) 65px, transparent 65px), linear-gradient(var(--faint) 1px, transparent 1px);
+  background-size: 100% 100%, 100% var(--u); background-attachment: local;
+}
+#agent-app .ns-msg { font-size: 16px; line-height: 24px; }
+#agent-app .ns-msg.bot { background: var(--paper); border-left: 2px solid var(--red); border-radius: 0; padding: 4px 16px; }
+#agent-app .ns-msg.user { border-radius: 4px; }
+#agent-app .ns-inputbar { padding: 12px; }
+#agent-app .ns-input { font-size: 16px; }
+#agent-app .ns-hint { font-size: 14px; color: var(--soft); }
+#agent-app .ns-settings { border-radius: 0; }
+/* With no partner site at work, the map of agents would show this site alone. */
+.assistant-panels:not(:has(#ns-anodes > :nth-child(2))) { grid-template-columns: minmax(0, 1fr); }
+.assistant-panels:not(:has(#ns-anodes > :nth-child(2))) [data-ns-slot="agents"] { display: none; }
+@media (max-width: 760px) {
+  #agent-app .ns-msgs { padding: 20px 14px 14px 34px; background-image: linear-gradient(90deg, transparent 21px, var(--margin) 21px, var(--margin) 23px, transparent 23px), linear-gradient(var(--faint) 1px, transparent 1px); }
+}
+
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .top, .intro, .tools, .assistant, footer, .how, .bar button, .letter-note, .note-buttons, #dates, dialog, .note summary::after { display: none !important; }
+  main { width: 100%; }
+  .paper { box-shadow: none; margin: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .after { display: block; padding: 0; }
+  .letter-block { break-before: page; }
+  .row, .absent li { break-inside: avoid; }
+}

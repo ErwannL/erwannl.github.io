@@ -2,7 +2,7 @@
 // The buttons here and the assistant's actions call the same methods.
 import {markQuote, readQuote, mask, keyDates, euros} from "./engine.js";
 import {lookup} from "./register.js";
-import {explain, remark, letter} from "./rules.js";
+import {explain, remark, letters, openQuestions} from "./rules.js";
 import {SAMPLES} from "./samples.js";
 
 const $ = (id) => document.getElementById(id);
@@ -18,8 +18,9 @@ const MAX = 20000;
 export class Page {
   constructor() {
     this.version = 0;
-    this.state = {text: "", source: null, context: {atHome: false, urgent: false, olderThan2: null}, company: null, report: null, signedOn: ""};
+    this.state = {text: "", source: null, context: {atHome: false, urgent: false, olderThan2: null}, company: null, report: null, signedOn: "", answered: new Set()};
     this.previous = null;
+    this.letterLang = "fr";
   }
 
   // Operations -----------------------------------------------------------------
@@ -33,9 +34,9 @@ export class Page {
     if (!markQuote(clean, next).readable) return {ok: false, field: "text", reason: "I can't find any price here. A quote needs priced lines, such as “Peinture 20 m2 15,00 300,00”."};
     if (this.state.text && this.state.source === "yours") this.previous = {text: this.state.text, context: this.state.context};
     const turn = ++this.version;
-    this.state = {...this.state, text: clean, source, context: next, company: null, report: null};
+    this.state = {...this.state, text: clean, source, context: next, company: null, report: null, signedOn: "", answered: new Set()};
     const company = await this.findCompany(clean);
-    if (turn !== this.version) return {ok: false, reason: "Another quote was opened meanwhile."};
+    if (turn !== this.version) return {ok: false, field: "text", reason: "Another quote was opened meanwhile."};
     this.state.company = company;
     this.remark();
     this.draw(true);
@@ -48,8 +49,37 @@ export class Page {
     return this.checkQuote(s.text, s.context, id);
   }
 
-  setContext(change) {
+  /**
+   * Note which questions the builder has answered. Each one gets a tick on the copy and
+   * leaves the letter. The mark stays: an answer in an e-mail is not on the quote yet.
+   */
+  recordAnswers({answered = [], reopened = []} = {}) {
     if (!this.state.report) return {ok: false, reason: "Open a quote first."};
+    const open = new Map(openQuestions(this.state.report).map((e) => [e.key, e]));
+    const unknown = [...answered, ...reopened].filter((k) => !open.has(k));
+    if (unknown.length) return {ok: false, reason: `No such question on this quote: ${unknown.join(", ")}. Read the open questions again.`};
+    const mistakes = answered.filter((k) => open.get(k).level === "wrong");
+    if (mistakes.length) return {ok: false, reason: `${mistakes.join(", ")}: this is a mistake printed on the quote. Only a corrected quote settles it.`};
+    if (!answered.length && !reopened.length) return {ok: false, reason: "Say which questions were answered."};
+    const next = new Set(this.state.answered);
+    answered.forEach((k) => next.add(k));
+    reopened.forEach((k) => next.delete(k));
+    this.state.answered = next;
+    this.version++;
+    this.draw(false);
+    const now = this.getOpenQuestions();
+    return {ok: true, version: this.version, answered: now.answeredByTheBuilder.map((e) => e.id), stillOpen: now.stillOpen.map((e) => e.id)};
+  }
+
+  getOpenQuestions() {
+    if (!this.state.report) return {ok: false, reason: "Open a quote first."};
+    const all = openQuestions(this.state.report), {answered} = this.state;
+    const show = (e) => ({id: e.key, kind: VERDICT[e.level], note: e.note, french: e.question, english: e.questionEn});
+    return {ok: true, version: this.version, stillOpen: all.filter((e) => !answered.has(e.key)).map(show), answeredByTheBuilder: all.filter((e) => answered.has(e.key)).map((e) => ({id: e.key, note: e.note}))};
+  }
+
+  setContext(change) {
+    if (!this.state.report) return {ok: false, reason: this.state.text ? "The quote is still being marked. Try again in a moment." : "Open a quote first."};
     this.state.context = {...this.state.context, ...change};
     this.version++;
     this.remark();
@@ -70,14 +100,15 @@ export class Page {
     const d = keyDates(date);
     if (!d.ok) return d;
     const both = (iso) => ({date: iso, day: long(iso)});
-    return {ok: true, signedOn: both(d.signedOn), firstDayAPaymentMayBeTaken: both(d.payFrom), lastDayToWithdraw: both(d.withdrawBy), lastDayIfExtendedToAWorkingDay: both(d.withdrawByIfExtended), appliesTo: "Contracts signed at your home or away from the seller's premises. Urgent repairs you asked for are an exception."};
+    return {ok: true, signedOn: both(d.signedOn), firstDayAPaymentMayBeTaken: both(d.payFrom), lastDayToWithdraw: both(d.withdrawBy), lastDayIfExtendedToAWorkingDay: both(d.withdrawByIfExtended), ifEquipmentIsSupplied: "If the builder also supplies equipment (boiler, windows, solar panels), the 14 days normally start on delivery, so the last day is later.", appliesTo: "Contracts signed at your home or away from the seller's premises. Urgent repairs you asked for are an exception."};
   }
 
-  checkErase({expectedVersion}) {
-    if (!this.state.text) return {ok: false, reason: "There is no quote on the page."};
-    if (this.state.source !== "yours") return {ok: false, reason: "The quote on the page is an example, so there is nothing of yours to erase."};
+  checkErase({expectedVersion} = {}) {
+    if (this.state.source !== "yours" && !this.previous) return {ok: false, reason: "The page holds only examples, so there is nothing of yours to erase."};
+    if (!this.state.report) return {ok: false, reason: "The quote is still being marked. Try again in a moment."};
     if (expectedVersion !== undefined && expectedVersion !== this.version) return {ok: false, reason: "The page changed. Read it again before erasing."};
-    return {ok: true, lines: this.state.report.quote.lines.filter((l) => l.trim()).length, total: this.state.report.totals.ttc};
+    const report = this.state.source === "yours" ? this.state.report : markQuote(this.previous.text, this.previous.context);
+    return {ok: true, lines: report.quote.lines.filter((l) => l.trim()).length, total: report.totals.ttc};
   }
 
   /** Forget the visitor's quote and any earlier one. Nothing brings it back. */
@@ -85,11 +116,9 @@ export class Page {
     const check = this.checkErase(args);
     if (!check.ok) return check;
     this.previous = null;
-    this.state = {...this.state, text: "", source: null, company: null, report: null, signedOn: ""};
-    if ($("paste-text")) $("paste-text").value = "";
+    this.state = {...this.state, text: "", source: null, company: null, report: null, signedOn: "", answered: new Set()};
+    for (const id of ["paste-text", "signed-on"]) if ($(id)) $(id).value = "";
     await this.loadSample("roof");
-    this.previous = null;
-    this.draw(false);
     return {ok: true, erased: true, nowShowing: "example: roof", version: this.version};
   }
 
@@ -101,14 +130,19 @@ export class Page {
     return this.checkQuote(back.text, back.context);
   }
 
-  getLetter() {
+  getLetter({only} = {}) {
     if (!this.state.report) return {ok: false, reason: "Open a quote first."};
-    return {ok: true, language: "French", letter: letter(this.state.report)};
+    if (only?.length) {
+      const known = openQuestions(this.state.report).map((e) => e.key), bad = only.filter((k) => !known.includes(k));
+      if (bad.length) return {ok: false, reason: `No such question on this quote: ${bad.join(", ")}. Read the open questions again.`};
+    }
+    const l = letters(this.state.report, {answered: this.state.answered, only: only?.length ? only : null});
+    return {ok: true, french: l.fr, english: l.en, questions: l.questions};
   }
 
   /** What the assistant may read. Names, phones, e-mails and IBANs are masked. */
   getState() {
-    const {report, company, context, source, signedOn} = this.state;
+    const {report, company, context, source, signedOn, answered} = this.state;
     const today = new Date();
     const iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
     const base = {ok: true, version: this.version, today: {date: iso, day: long(iso)}, examples: Object.fromEntries(Object.entries(SAMPLES).map(([k, s]) => [k, s.title.en]))};
@@ -120,8 +154,9 @@ export class Page {
       mark: `${report.mark}/20`, remark: remark(report),
       totals: {beforeVat: money(report.totals.ht), vat: money(report.totals.vat), vatRates: report.totals.rates.map((r) => `${r}%`), withVat: money(report.totals.ttc)},
       overchargedInSums: euros(report.overcharge),
+      totalWithCorrectSums: report.corrected ? euros(report.corrected.ttc) : null,
       company: companyFacts(company),
-      findings: report.findings.map((f) => ({...pick(explain(f)), printed: f.line === null ? undefined : mask(report.quote.lines[f.line].trim().replace(/\s{2,}/g, "  "))})),
+      findings: report.findings.map((f) => ({...pick(explain(f)), answered: answered.has(f.key) ? "answered by the builder" : undefined, printed: f.line === null ? undefined : mask(report.quote.lines[f.line].trim().replace(/\s{2,}/g, "  "))})),
       signingDates: signedOn ? Page.dates(signedOn) : null,
       limits: "Red Pen can't tell whether a price is fair for the area, and it does not give legal advice.",
     };
@@ -156,6 +191,7 @@ export class Page {
       const text = el("span", "ink", line.replace(/ \| /g, "   ") || "\u00a0");
       if (notes.length) text.classList.add(notes.some((n) => n.level === "wrong") ? "struck" : "queried");
       row.append(text);
+      if (notes.length && notes.every((n) => n.level === "info")) text.classList.remove("queried");
       if (notes.length) {
         const box = el("div", "notes");
         for (const f of notes) box.append(this.note(f, order++));
@@ -167,26 +203,29 @@ export class Page {
     $("missing-block").hidden = !missing.length;
 
     $("mark").textContent = String(report.mark);
+    $("mark").classList.toggle("half", !Number.isInteger(report.mark));
     $("remark").textContent = remark(report);
     $("mark-block").setAttribute("aria-label", `Mark: ${report.mark} out of 20. ${remark(report)}`);
     const wrong = report.findings.filter((f) => f.level === "wrong").length, asks = report.findings.filter((f) => f.level === "ask").length;
     const bits = [plural(wrong, "mistake"), missing.length + report.findings.filter((f) => f.level === "missing" && f.line !== null && !missing.includes(f)).length + " missing", asks + " to ask about"];
     $("tally").textContent = bits.join(", ") + ".";
     $("overcharge").hidden = !(report.overcharge > 0);
-    $("overcharge").textContent = `The sums are ${euros(report.overcharge)} too high.`;
+    $("overcharge").textContent = report.corrected ? `With correct sums you would pay ${euros(report.corrected.ttc)}, not ${euros(report.totals.ttc)}: ${euros(report.overcharge)} less.` : `The sums are ${euros(report.overcharge)} too high.`;
     const oks = report.findings.filter((f) => f.level === "ok").map((f) => OKS[f.id] || null).filter(Boolean);
-    $("fine").textContent = oks.length ? `Fine: ${oks.join(", ")}.` : "";
+    $("fine").textContent = oks.length ? `Already correct: ${oks.join(", ")}.` : "";
     $("example-tag").hidden = source === "yours";
     $("restore").hidden = !this.previous;
-    $("erase").hidden = source !== "yours";
+    $("erase").hidden = source !== "yours" && !this.previous;
     for (const b of document.querySelectorAll("[data-sample]")) b.setAttribute("aria-pressed", String(b.dataset.sample === source));
     $("at-home").checked = context.atHome;
     $("urgent").checked = context.urgent;
     $("urgent-label").hidden = !context.atHome;
     $("age").value = context.olderThan2 === null ? "unsure" : context.olderThan2 ? "old" : "new";
     this.drawCompany();
-    $("letter").textContent = letter(report).replace(/(\d) (?=\d{3}\b|€|%)/g, "$1\u00a0");
-    if (fresh) {
+    this.drawLetter();
+    this.drawDates();
+    if (!fresh) $("paper").classList.remove("marking");
+    else {
       const paper = $("paper");
       paper.classList.remove("marking");
       void paper.offsetWidth;
@@ -195,18 +234,82 @@ export class Page {
   }
 
   note(f, order) {
-    const e = explain(f);
-    const d = el("details", `note ${f.level}`);
+    const e = explain(f), done = this.state.answered.has(f.key);
+    const d = el("details", `note ${f.level}${done ? " done" : ""}`);
+    d.dataset.key = f.key;
+    d.open = this.openNote === f.key;
     d.style.setProperty("--n", String(Math.min(order, 14)));
-    d.append(el("summary", "", e.note));
+    const s = el("summary");
+    // Capitals in handwriting are hard to read: VAT, RGE, IBAN and names stay in print.
+    for (const part of e.note.split(/((?<![A-Za-zÀ-ÿ])[A-ZÀ-Ý]{2,}(?:[ &'-]+[A-ZÀ-Ý]{2,})*(?![A-Za-zÀ-ÿ]))/)) if (part) s.append(/^[A-ZÀ-Ý]{2}/.test(part) ? el("span", "print", part) : part);
+    if (done) s.append(el("span", "seen", " answered"));
+    d.append(s);
+    const box = el("div", "why");
     const p = el("p", "", e.why + " ");
     if (e.source.url) {
       const a = el("a", "", e.source.name);
       a.href = e.source.url; a.target = "_blank"; a.rel = "noopener";
       p.append(a);
     }
-    d.append(p);
+    box.append(p);
+    if (e.question) {
+      const q = el("p", "ask-fr", e.question);
+      q.lang = "fr";
+      box.append(el("p", "ask-head", "Ask your builder"), q, el("p", "ask-en", e.questionEn));
+    }
+    const buttons = el("p", "note-buttons");
+    const ask = el("button", "", "Ask the examiner");
+    ask.type = "button";
+    ask.addEventListener("click", () => this.ask(`Explain this note on the quote: “${e.note}” (${f.key}).`, `${e.note}. ${e.why}`));
+    buttons.append(ask);
+    if (e.question && f.level !== "wrong") {
+      const tick = el("button", "", done ? "Not answered yet" : "They answered this");
+      tick.type = "button";
+      tick.addEventListener("click", () => {
+        this.openNote = f.key;
+        this.recordAnswers(done ? {reopened: [f.key]} : {answered: [f.key]});
+        this.openNote = null;
+        document.querySelector(`[data-key="${f.key}"] summary`)?.focus();
+      });
+      buttons.append(tick);
+    }
+    box.append(buttons);
+    d.append(box);
     return d;
+  }
+
+  /** Send a question to the assistant, or answer it from the page when no AI is connected. */
+  ask(question, builtIn) {
+    if (this.assistant?.ready()) this.assistant.send(question);
+    else {
+      const box = $("quick-answer");
+      box.replaceChildren(el("p", "", builtIn), el("p", "quick-how", "This answer comes from the page, with no AI. Connect one below to ask anything else, in your language."));
+      box.hidden = false;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      box.scrollIntoView({block: "center", behavior: still ? "auto" : "smooth"});
+    }
+  }
+
+  /** The three questions people ask first, answered from the marked copy. */
+  quick(kind) {
+    const {report, context} = this.state;
+    if (!report) return;
+    const list = (n, level) => report.findings.filter((f) => f.level === level).slice(0, n).map((f) => explain(f).note);
+    const wrong = list(4, "wrong"), missing = list(3, "missing"), first = openQuestions(report, this.state.answered)[0];
+    const answers = {
+      why: ["Why did this quote get this mark?", `${report.mark}/20. ${wrong.length ? `Mistakes: ${wrong.join("; ")}. ` : "No mistake found. "}${missing.length ? `Unclear or not on the quote: ${missing.map((m) => `“${m}”`).join(", ")}.` : ""} Each mistake keeps the mark at 14 or less, and each missing item costs up to 3 points.`],
+      first: ["What should I ask the builder first?", first ? `${first.questionEn} In French: “${first.question}” The letter above asks everything in order.` : "Nothing is left to ask. Compare it with one more quote."],
+      cancel: ["I may sign at home. Can I still cancel after signing?", `${context.atHome ? "Yes." : "If you sign at your home, yes."} You have 14 days to change your mind, and no payment may be taken in the first 7 days. If the builder supplies equipment such as a boiler, the 14 days normally start on delivery. Urgent repairs you asked for are an exception. Put your signing date in “Signed at home?” to see the exact days.`],
+    };
+    this.ask(...answers[kind]);
+  }
+
+  drawLetter() {
+    const l = this.getLetter(), en = this.letterLang === "en";
+    $("letter").textContent = (en ? l.english : l.french).replace(/(\d) (?=\d{3}\b|€|%)/g, "$1\u00a0");
+    $("letter").lang = this.letterLang;
+    $("letter-lang").textContent = en ? "Back to the French" : "What does it say?";
+    $("copy").hidden = en;
   }
 
   drawCompany() {
@@ -227,14 +330,15 @@ export class Page {
   drawDates() {
     const box = $("dates-out");
     box.replaceChildren();
+    if ($("signed-on").value !== this.state.signedOn) $("signed-on").value = this.state.signedOn;
     const d = Page.dates(this.state.signedOn);
     if (!d.ok) return;
-    for (const [when, what] of [[d.firstDayAPaymentMayBeTaken, "First day they may take any payment"], [d.lastDayIfExtendedToAWorkingDay, "Last day to change your mind"]]) {
+    for (const [when, what] of [[d.firstDayAPaymentMayBeTaken, "First day they may take any payment"], [d.lastDayIfExtendedToAWorkingDay, "Last day to change your mind, at the earliest"]]) {
       const row = el("div");
       row.append(el("dt", "", what), el("dd", "", when.day));
       box.append(row);
     }
-    if ($("signed-on").value !== this.state.signedOn) $("signed-on").value = this.state.signedOn;
+    box.append(el("p", "date-note", d.ifEquipmentIsSupplied));
   }
 
   /** Wire the page's own controls. */
@@ -250,7 +354,7 @@ export class Page {
       const home = $("paste-home").checked;
       const r = await this.checkQuote($("paste-text").value, {atHome: home, urgent: false, olderThan2: null});
       $("paste-go").disabled = false;
-      if (fail("paste-error", r)) { dialog.close(); $("paper").scrollIntoView({block: "start"}); }
+      if (fail("paste-error", r)) { dialog.close(); $("paper").scrollIntoView({block: "start"}); $("remark").focus({preventScroll: true}); }
     });
     $("pdf").addEventListener("change", async () => {
       const file = $("pdf").files[0];
@@ -258,9 +362,10 @@ export class Page {
       $("paste-error").textContent = "Reading the PDF…";
       try {
         const {pdfText} = await import("./pdf.js");
-        const text = await pdfText(file);
+        const {text, pages, read} = await pdfText(file);
         $("paste-text").value = text;
-        $("paste-error").textContent = text.trim() ? "" : "This PDF is a picture, with no text to read. Type or paste the lines instead.";
+        $("pdf-name").textContent = text.trim() ? `${file.name}: read. Check the text below, then mark it.` : "";
+        $("paste-error").textContent = text.trim() ? (read < pages ? `Only the first ${read} of ${pages} pages were read.` : "") : "This PDF is a picture, with no text to read. Type or paste the lines instead.";
       } catch { $("paste-error").textContent = "This PDF can't be read. Paste its text instead."; }
       $("pdf").value = "";
     });
@@ -272,6 +377,8 @@ export class Page {
     $("urgent").addEventListener("change", () => this.setContext({urgent: $("urgent").checked}));
     $("age").addEventListener("change", () => this.setContext({olderThan2: {old: true, new: false, unsure: null}[$("age").value]}));
     $("signed-on").addEventListener("change", () => { if ($("signed-on").value) fail("date-error", this.setSigningDate($("signed-on").value)); });
+    $("letter-lang").addEventListener("click", () => { this.letterLang = this.letterLang === "fr" ? "en" : "fr"; this.drawLetter(); });
+    for (const b of document.querySelectorAll("[data-quick]")) b.addEventListener("click", () => this.quick(b.dataset.quick));
     $("copy").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText($("letter").textContent); $("copied").textContent = "Copied."; }
       catch { $("copied").textContent = "Select the text and copy it."; }
@@ -283,7 +390,8 @@ export class Page {
 const OKS = {number: "the company number", register: "the company is open", rge: "the RGE label", date: "the date", client: "the client", place: "the address of the work", address: "the company address", validity: "how long it holds", hourly: "the hourly rate", travel: "travel costs", quote_cost: "the cost of the quote", insurance: "the insurance", sums: "every sum", withdrawal: "the right to withdraw"};
 const money = (n) => n === null ? null : euros(n);
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-const pick = (e) => ({verdict: {ok: "fine", ask: "ask about it", missing: "missing", wrong: "mistake"}[e.level], note: e.note, why: e.why, source: e.source.url || e.source.name});
+const VERDICT = {ok: "fine", ask: "ask about it", missing: "missing", wrong: "mistake", info: "for information"};
+const pick = (e) => ({id: e.key, verdict: VERDICT[e.level], note: e.note, why: e.why, source: e.source.url || e.source.name});
 export function companyFacts(c) {
   if (!c) return "No company number on the quote.";
   if (c.status !== "found") return {bad_number: "The number can't exist.", not_found: "No visible company has this number.", unavailable: "The register did not answer."}[c.status];
