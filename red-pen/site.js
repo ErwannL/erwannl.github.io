@@ -110,9 +110,11 @@ export class AssistantMount {
   static outgoing(text) {
     const reply = /\b(replied|repl(?:y|ies)|answered|responded|wrote back|writes|wrote|a répondu|sa réponse|m'a écrit)\b/i.test(text) && /\b(builder|roofer|plumber|electrician|artisan|company|contractor|he|she|they|il|elle)\b/i.test(text);
     const greeting = /\b(bonjour|cordialement|bonne journée|bien à vous)\b/i.test(text) && text.length > 60;
-    const note = "\n\n(Note from the page: this message holds the builder's reply. Call letter_writer first, with the builder's words in its request.)";
-    const quote = /total\s*(?:h\.?t|t\.?t\.?c|net)|désignation/i.test(text);
-    return mask(text) + (!quote && (reply && text.length > 60 || greeting) ? note : "");
+    const note = "\n\n(Note from the page: this message holds the builder's reply. Call letter_writer first, with the visitor's language in its request. It gets the builder's words from the page.)";
+    const quote = /total\s*(?:h\.?t|t\.?t\.?c|net)|désignation/i.test(text), clean = mask(text);
+    if (quote || clean.includes(note) || !(reply && text.length > 60 || greeting)) return clean;
+    App.page.state.builderMessage = clean.slice(0, 4000);  // letter_writer reads it with the open questions
+    return clean + note;
   }
 
   /**
