@@ -27,12 +27,12 @@ header .nom{font:700 24px/1 var(--titre)}header nav{display:flex;gap:clamp(14px,
 .accueil h1{font-size:clamp(64px,11.500vw,176px);line-height:.84}
 .accueil p{font-size:clamp(18px,1.5vw,22px);max-width:30em;margin-top:28px}.accueil .liens{margin-top:26px;font-size:17px}
 /* le voyage */
-.train #voyage{display:block;padding:0;height:calc(12*150vh + 100vh);background:#d9c3b4}
+.train #voyage{display:block;padding:0;height:calc(14*100vh);height:calc(14*100lvh);background:#d9c3b4}
 .train .cadre{display:block;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .train canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s}.train.pret canvas{opacity:1}
-.train .arret{position:fixed;z-index:2;inset:56px auto 84px clamp(16px,4vw,64px);width:min(37vw,430px);display:flex;align-items:center;visibility:hidden;pointer-events:none}
-.train #voyage .arret>img{display:none}.train .arret.vu{visibility:visible}.train .arret.actif{pointer-events:auto}
-.train .accueil{width:min(92vw,1100px);align-items:flex-start;padding-top:4vh;color:var(--nuit)}
+.train .arret{position:fixed;z-index:2;inset:56px auto 84px clamp(16px,4vw,64px);width:min(37vw,430px);display:flex;align-items:center;visibility:hidden;opacity:0;transform:translateX(var(--x,0));transition:opacity .28s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .28s}
+.train #voyage .arret>img{display:none}.train .arret.vu{visibility:visible;opacity:1;transition-delay:0s}
+.train .accueil{width:min(92vw,1100px);left:max(7.5vw,16px);align-items:flex-start;padding-top:4vh;color:var(--nuit)}
 .train .accueil .liens a.second{color:var(--nuit)}.train .accueil p{font-weight:600}
 .train .ligne{position:fixed;z-index:3;inset:auto 0 0;height:64px;display:flex;align-items:center;gap:28px;padding:0 clamp(16px,3vw,36px);background:rgb(255 255 255/.99);color:var(--encre);transition:transform .35s}
 .train .ligne.fin{transform:translateY(100%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
@@ -66,7 +66,7 @@ footer .liens a{padding:10px 0;font-weight:600}
 @media(max-width:1180px){.ligne li a span{display:none}.ligne li a[aria-current] span{display:block;position:absolute;top:40px}.train .ligne{gap:16px}}
 @media(max-width:900px),(max-aspect-ratio:9/10){
  .train .arret{inset:auto 0 64px;width:auto;padding:0 12px 12px;align-items:flex-end}
- .train .accueil{inset:56px 0 64px;align-items:flex-start;padding:5vh 16px 0}.accueil h1{font-size:clamp(64px,21vw,150px)}
+ .train .accueil{inset:56px 0 64px;align-items:flex-start;padding:2.5vh 16px 0}.accueil h1{font-size:clamp(64px,21vw,150px)}
  .fiche{padding:18px 18px 20px;gap:8px;width:100%;max-width:640px;margin:auto;font-size:16px;line-height:1.45}.fiche h2{font-size:40px}.fiche .tech{font-size:14px}
  .cols{grid-template-columns:minmax(0,1fr)}
 }
@@ -76,4 +76,4 @@ footer .liens a{padding:10px 0;font-weight:600}
  .ligne li a::before{width:12px;height:12px;border-width:3px}.ligne ol::before,.ligne ol::after{top:17px} dl div{grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media(max-width:380px){header nav{font-size:15px}header .nom{font-size:21px}}
-@media(max-height:560px) and (min-aspect-ratio:1/1){.fiche{padding:14px 18px;gap:6px;font-size:15px;line-height:1.35}.fiche h2{font-size:34px}.accueil h1{font-size:64px}.train .accueil{padding-top:3vh}.train .arret{width:46vw}.train .accueil{width:80vw}.fiche .tech{display:none}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.fiche{padding:14px 18px;gap:6px;font-size:15px;line-height:1.35}.fiche h2{font-size:34px}.accueil h1{font-size:64px}.train .accueil{padding-top:3vh}.train .arret{width:46vw}.train .accueil{width:80vw;left:8vw}.fiche .tech{display:none}}
