@@ -10,7 +10,7 @@ const object = (properties, required = Object.keys(properties)) => ({type: "obje
 export function registerActions(actions) {
   actions.register({
     name: "get_marked_quote", effect: "read", inputSchema: none,
-    description: "Read the quote now on the page: mark out of 20, every note with its id, reason and official source, totals, the company's record and today's date. Call it before answering about the quote, and again each turn: the visitor can change the page.",
+    description: "Read the quote now on the page: mark out of 20, every note with its id, reason and official source, totals, the company's record and today's date. Call it before you explain the quote, and again each turn: the visitor can change the page. Not for a builder's reply: letter_writer handles that.",
     execute: () => page().getState(),
   });
   actions.register({
@@ -39,7 +39,7 @@ export function registerActions(actions) {
       answered: {type: "array", maxItems: 40, items: {type: "string", minLength: 2, maxLength: 40}, description: "Ids from website_get_open_questions that the builder's message really answers."},
       reopened: {type: "array", maxItems: 40, items: {type: "string", minLength: 2, maxLength: 40}, description: "Ids to open again."},
     }, []),
-    description: "Tick on the page the questions the builder has answered. They leave the next letter. A mistake in the sums can't be ticked: it needs a corrected quote.",
+    description: "Tick on the page the questions the builder has answered. The page then rewrites the French letter with only what is still open. A mistake in the sums can't be ticked: it needs a corrected quote.",
     execute: (args) => page().recordAnswers(args),
   });
   actions.register({
