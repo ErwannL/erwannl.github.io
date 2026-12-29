@@ -59,23 +59,23 @@ async function demarrer() {
 
   let L, H, sx = 0, sy = 0, vx = 0, vy = 0;
   const taille = () => { const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); L = canvas.width = Math.min(2560, Math.round(r.width * d)); H = canvas.height = Math.round(L * r.height / r.width); ctx.imageSmoothingQuality = 'high'; sale = true; };
-  const poser = (i, alpha, fx, c) => { // c : place du morceau dans l'image entière
+  const poser = (i, alpha, fx, dec, c) => { // dec : décalage de raccord ; c : place du morceau dans l'image entière
     if (!i || alpha <= 0) return;
-    const bas = H > L ? H * (1 - 62 / innerHeight) : H, w = Math.max(L, bas * 16 / 9) * 1.026, h = w * 9 / 16;
-    const x = borne(L / 2 - fx * w + sx * L * .012, L - w, 0), y = borne((bas - h) / 2 + sy * H * .012, bas - h, 0);
+    const bas = H > L ? H * (1 - 62 / innerHeight) : H, w = Math.max(L, bas * 16 / 9) * 1.036, h = w * 9 / 16;
+    const x = borne((w > L * 1.1 ? L / 2 - fx * w : (L - w) / 2) + sx * L * .008 + dec[0] * w, L - w, 0), y = borne((bas - h) / 2 + sy * H * .008 + dec[1] * h, bas - h, 0);
     ctx.globalAlpha = alpha; c ? ctx.drawImage(i, x + c[0] * w, y + c[1] * h, c[2] * w, c[3] * h) : ctx.drawImage(i, x, y, w, h);
   };
   const vise = (k, x) => noms[k] ? .54 + (x < 0 ? .12 : .05) * Math.min(1, (Math.abs(x) / 47) ** .5714) : .5;
   const proche = (t, f) => { for (let e = 0; e < 40; e++) if (t[f - e] || t[f + e]) return t[f - e] || t[f + e]; };
   const gare = (k, x, alpha) => {
-    const l = lieux[k], c = gares[k], fx = vise(k, x), i = proche(l.r, Math.round((x - DEBUT) / (FIN - DEBUT) * (c[4] - 1)));
-    if (!l.g) return poser(proche(l.v, 12), alpha, fx);
-    poser(l.g, alpha, fx); poser(i, alpha, fx, c);
+    const l = lieux[k], c = gares[k], fx = vise(k, x), q = x < 0 ? x / DEBUT / 2 : x / FIN / 2, o = x < 0 ? 6 : 8, dec = [c[o] * q, c[o + 1] * q], i = proche(l.r, Math.round((x - DEBUT) / (FIN - DEBUT) * (c[4] - 1)));
+    if (!l.g) return poser(proche(l.v, 12), alpha, fx, dec);
+    poser(l.g, alpha, fx, dec); poser(i, alpha, fx, dec, c);
   };
   const vitesse = (k, a, sens, alpha) => { // a : 0 en gare, 1 au loin ; sens : -1 avant la gare, 1 après
-    const l = lieux[k], f = Math.round(16 + sens * a * 16), t = [];
+    const l = lieux[k], c = gares[k], f = Math.round(16 + sens * a * 16), t = [], q = -borne((.8 - a) / .55) / 2, o = sens < 0 ? 6 : 8, dec = [c[o] * q, c[o + 1] * q];
     for (const j of sens < 0 ? ARR : DEP) t[j] = l.v[j];
-    const i = proche(t, f); i ? poser(i, alpha, vise(k, sens * 47 * a ** 1.75)) : poser(l.g, alpha, .5);
+    const i = proche(t, f); i ? poser(i, alpha, vise(k, sens * 47 * a ** 1.75), dec) : poser(l.g, alpha, .5, dec);
   };
 
   let lieu, x, trajet = null, voile = null, avant = 0, largeur = innerWidth, hauteur = innerHeight;
