@@ -1,0 +1,81 @@
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(f/bc600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(f/bc700.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(f/b400.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(f/b600.woff2) format('woff2')}
+:root{color-scheme:light;--bleu:#123a86;--nuit:#0a2050;--jaune:#ffc917;--encre:#10182b;--titre:'Barlow Condensed','Arial Narrow',sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-padding-top:55px}
+body{background:var(--nuit);color:var(--encre);font:400 17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--titre);font-weight:700;line-height:.95;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+#departs :focus-visible{outline-color:var(--bleu)}
+.large{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:0 clamp(16px,3vw,36px);height:56px;background:rgb(18 58 134/.99);color:#fff}
+header a{text-decoration:none;padding:12px 0;white-space:nowrap}header a:hover{text-decoration:underline}
+header .nom{font:700 24px/1 var(--titre)}header nav{display:flex;gap:clamp(14px,3vw,32px);font-weight:600;font-size:16px}
+.liens{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.arret .liens a{font-weight:600;padding:11px 18px;border-radius:4px;background:var(--jaune);color:var(--encre);text-decoration:none}
+.arret .liens a:hover{background:#fff}
+.arret .liens a.second{background:none;color:#fff;padding:11px 0;text-decoration:underline}.arret .liens a.second:hover{color:var(--jaune)}
+.fiche{background:var(--bleu);color:#fff;padding:26px 28px 28px;border-radius:6px;display:grid;gap:12px}
+.fiche h2{font-size:clamp(42px,4.4vw,64px)}
+.fiche .avec{color:#ffe08a;font-weight:600;line-height:1.35}.fiche .tech{font-size:15px;color:#cbd8f5}.fiche .liens{margin-top:6px}
+#voyage{position:relative;color:#fff;padding:90px 16px 60px;display:grid;gap:56px}
+#voyage .arret>img{display:block;width:100%;height:auto;border-radius:6px 6px 0 0}
+.cadre,.ligne{display:none}
+.accueil h1{font-size:clamp(64px,11.500vw,176px);line-height:.84}
+.accueil p{font-size:clamp(18px,1.5vw,22px);max-width:30em;margin-top:28px}.accueil .liens{margin-top:26px;font-size:17px}
+/* le voyage en 3D */
+.train #voyage{display:block;padding:0;height:calc(12*115vh + 100vh);background:linear-gradient(#5b78b8,#ffc9a3)}
+.train .cadre{display:block;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.train canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s}.train.pret canvas{opacity:1}
+.train .arret{position:fixed;z-index:2;inset:56px auto 84px clamp(16px,4vw,64px);width:min(37vw,430px);display:flex;align-items:center;visibility:hidden;pointer-events:none}
+.train #voyage .arret>img{display:none}.train .arret.vu{visibility:visible}.train .arret.actif{pointer-events:auto}
+.train .accueil{width:min(92vw,1100px);align-items:flex-start;padding-top:4vh;color:var(--nuit)}
+.train .accueil .liens a.second{color:var(--nuit)}.train .accueil p{font-weight:600}
+.train .ligne{position:fixed;z-index:3;inset:auto 0 0;height:64px;display:flex;align-items:center;gap:28px;padding:0 clamp(16px,3vw,36px);background:rgb(255 255 255/.99);color:var(--encre);transition:transform .35s}
+.train .ligne.fin{transform:translateY(100%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
+.ligne ol{list-style:none;padding:0;flex:1;display:flex;position:relative}
+.ligne ol::before,.ligne ol::after{content:"";position:absolute;left:calc(50%/var(--n));top:19px;height:6px;border-radius:3px;background:#c9d2e6;width:calc(100% - 100%/var(--n))}
+.ligne ol::after{background:var(--bleu);transform-origin:left;transform:scaleX(var(--p,0))}
+.ligne li{flex:1}
+.ligne li a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;height:64px;padding-top:14px;font:600 15px/1 var(--titre);text-decoration:none;white-space:nowrap;gap:7px}
+.ligne li a::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:#fff;border:4px solid #9fb0d3}
+.ligne li a.passe::before{border-color:var(--bleu)}.ligne li a[aria-current]::before{background:var(--jaune);border-color:var(--bleu);transform:scale(1.35)}
+.ligne li a:hover,.ligne li a[aria-current]{color:var(--bleu)}.ligne li a[aria-current]{font-weight:700}
+#pause{font:600 15px Barlow,sans-serif;color:var(--encre);background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+/* tableau des départs */
+#departs{position:relative;z-index:4;background:var(--jaune);padding:clamp(56px,8vw,104px) 0}
+#departs h2,#conducteur h2,footer h2{font-size:clamp(52px,8vw,112px)}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 24px}
+.filtres button{font:600 16px Barlow,sans-serif;color:var(--encre);background:none;border:2px solid var(--encre);border-radius:4px;padding:9px 16px;min-height:44px;cursor:pointer}
+.filtres button:hover{background:#fff6}.filtres button[aria-pressed=true]{background:var(--encre);color:var(--jaune)}
+table{width:100%;border-collapse:collapse;text-align:left}
+thead th{font-size:15px;font-weight:600;padding:0 16px 8px 0;border-bottom:4px solid var(--encre)}
+tbody th,td{padding:13px 16px 13px 0;border-bottom:1px solid #10182b59;vertical-align:baseline}
+tbody th{font:700 25px/1.05 var(--titre);width:21%}.te{width:21%;font-size:15.500px}.t{width:9%}.l{width:14%;padding-right:0}.l a{font-weight:600;display:inline-block;padding:3px 0;margin-right:16px}.l a:hover{color:var(--bleu)}
+tbody tr:hover{background:#ffffff4d}tr[hidden]{display:none}.compte{margin-top:18px;font-weight:600}
+#conducteur{position:relative;z-index:4;background:#fff;padding:clamp(56px,8vw,104px) 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);margin-top:36px}
+.recit{font-size:clamp(19px,1.7vw,23px);line-height:1.5;display:grid;gap:1em;align-content:start}
+dl{border-top:4px solid var(--bleu)}dl div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid #c9d2e6}dt{font-weight:600;color:var(--bleu)}
+footer{position:relative;z-index:4;background:var(--bleu);color:#fff;padding:clamp(64px,9vw,120px) 0}
+footer p{margin-top:18px;font-size:19px}
+.mail{display:inline-block;margin:26px 0 14px;font:700 clamp(27px,5.600vw,76px)/1.05 var(--titre);color:var(--jaune);text-decoration-thickness:3px;overflow-wrap:anywhere}.mail:hover{color:#fff}
+footer .liens a{padding:10px 0;font-weight:600}
+@media(max-width:1180px){.ligne li a span{display:none}.ligne li a[aria-current] span{display:block;position:absolute;top:40px}.train .ligne{gap:16px}}
+@media(max-width:900px),(max-aspect-ratio:9/10){
+ .train .arret{inset:auto 0 64px;width:auto;padding:0 12px 12px;align-items:flex-end}
+ .train .accueil{inset:56px 0 64px;align-items:flex-start;padding:5vh 16px 0}.accueil h1{font-size:clamp(64px,21vw,150px)}
+ .fiche{padding:18px 18px 20px;gap:8px;width:100%;max-width:640px;margin:auto;font-size:16px;line-height:1.45}.fiche h2{font-size:40px}.fiche .tech{font-size:14px}
+ .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ thead{display:none}tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid #10182b59}tbody th,td,.te,.t,.l{padding:0;border:0;width:auto}
+ .d,.te{grid-column:1/-1}.t{grid-row:1;grid-column:2;font-size:15px}.l{grid-column:1/-1}.l a{padding:10px 0}
+ .ligne li a::before{width:12px;height:12px;border-width:3px}.ligne ol::before,.ligne ol::after{top:17px}#pause{font-size:14px;white-space:normal;line-height:1.1;width:4.500em;text-align:left}
+ dl div{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(max-width:380px){header nav{font-size:15px}header .nom{font-size:21px}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){.fiche{padding:14px 18px;gap:6px;font-size:15px;line-height:1.35}.fiche h2{font-size:34px}.accueil h1{font-size:64px}.train .accueil{padding-top:3vh}.train .arret{width:46vw}.train .accueil{width:80vw}.fiche .tech{display:none}}
