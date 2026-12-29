@@ -18,7 +18,7 @@ const MAX = 20000;
 export class Page {
   constructor() {
     this.version = 0;
-    this.state = {text: "", source: null, context: {atHome: false, urgent: false, olderThan2: null}, company: null, report: null, signedOn: "", answered: new Set()};
+    this.state = {text: "", source: null, context: {atHome: false, urgent: false, olderThan2: null}, company: null, report: null, signedOn: "", answered: new Set(), builderMessage: null};
     this.previous = null;
     this.letterLang = "fr";
   }
@@ -34,7 +34,7 @@ export class Page {
     if (!markQuote(clean, next).readable) return {ok: false, field: "text", reason: "I can't find any price here. A quote needs priced lines, such as “Peinture 20 m2 15,00 300,00”."};
     if (this.state.text && this.state.source === "yours") this.previous = {text: this.state.text, context: this.state.context};
     const turn = ++this.version;
-    this.state = {...this.state, text: clean, source, context: next, company: null, report: null, signedOn: "", answered: new Set()};
+    this.state = {...this.state, text: clean, source, context: next, company: null, report: null, signedOn: "", answered: new Set(), builderMessage: null};
     const company = await this.findCompany(clean);
     if (turn !== this.version) return {ok: false, field: "text", reason: "Another quote was opened meanwhile."};
     this.state.company = company;
@@ -76,7 +76,7 @@ export class Page {
     const all = openQuestions(this.state.report), {answered} = this.state;
     // "120 × €24.50 = €2,940" alone was read the wrong way round by a small model.
     const show = (e) => ({id: e.key, kind: VERDICT[e.level], note: /_sum$/.test(e.id) && e.level === "wrong" ? `Correct: ${e.note}. ${e.why}` : e.note, french: e.question, english: e.questionEn});
-    return {ok: true, version: this.version, stillOpen: all.filter((e) => !answered.has(e.key)).map(show), answeredByTheBuilder: all.filter((e) => answered.has(e.key)).map((e) => ({id: e.key, note: e.note}))};
+    return {ok: true, version: this.version, builderMessage: this.state.builderMessage, stillOpen: all.filter((e) => !answered.has(e.key)).map(show), answeredByTheBuilder: all.filter((e) => answered.has(e.key)).map((e) => ({id: e.key, note: e.note}))};
   }
 
   setContext(change) {
@@ -117,7 +117,7 @@ export class Page {
     const check = this.checkErase(args);
     if (!check.ok) return check;
     this.previous = null;
-    this.state = {...this.state, text: "", source: null, company: null, report: null, signedOn: "", answered: new Set()};
+    this.state = {...this.state, text: "", source: null, company: null, report: null, signedOn: "", answered: new Set(), builderMessage: null};
     for (const id of ["paste-text", "signed-on"]) if ($(id)) $(id).value = "";
     await this.loadSample("roof");
     return {ok: true, erased: true, nowShowing: "example: roof", version: this.version};
