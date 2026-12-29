@@ -26,8 +26,8 @@ header .nom{font:700 24px/1 var(--titre)}header nav{display:flex;gap:clamp(14px,
 .cadre,.ligne{display:none}
 .accueil h1{font-size:clamp(64px,11.500vw,176px);line-height:.84}
 .accueil p{font-size:clamp(18px,1.5vw,22px);max-width:30em;margin-top:28px}.accueil .liens{margin-top:26px;font-size:17px}
-/* le voyage en 3D */
-.train #voyage{display:block;padding:0;height:calc(12*115vh + 100vh);background:linear-gradient(#5b78b8,#ffc9a3)}
+/* le voyage */
+.train #voyage{display:block;padding:0;height:calc(12*150vh + 100vh);background:#d9c3b4}
 .train .cadre{display:block;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .train canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s}.train.pret canvas{opacity:1}
 .train .arret{position:fixed;z-index:2;inset:56px auto 84px clamp(16px,4vw,64px);width:min(37vw,430px);display:flex;align-items:center;visibility:hidden;pointer-events:none}
@@ -44,7 +44,6 @@ header .nom{font:700 24px/1 var(--titre)}header nav{display:flex;gap:clamp(14px,
 .ligne li a::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:#fff;border:4px solid #9fb0d3}
 .ligne li a.passe::before{border-color:var(--bleu)}.ligne li a[aria-current]::before{background:var(--jaune);border-color:var(--bleu);transform:scale(1.35)}
 .ligne li a:hover,.ligne li a[aria-current]{color:var(--bleu)}.ligne li a[aria-current]{font-weight:700}
-#pause{font:600 15px Barlow,sans-serif;color:var(--encre);background:none;border:0;padding:12px 0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 /* tableau des départs */
 #departs{position:relative;z-index:4;background:var(--jaune);padding:clamp(56px,8vw,104px) 0}
 #departs h2,#conducteur h2,footer h2{font-size:clamp(52px,8vw,112px)}
@@ -74,8 +73,7 @@ footer .liens a{padding:10px 0;font-weight:600}
 @media(max-width:760px){
  thead{display:none}tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid #10182b59}tbody th,td,.te,.t,.l{padding:0;border:0;width:auto}
  .d,.te{grid-column:1/-1}.t{grid-row:1;grid-column:2;font-size:15px}.l{grid-column:1/-1}.l a{padding:10px 0}
- .ligne li a::before{width:12px;height:12px;border-width:3px}.ligne ol::before,.ligne ol::after{top:17px}#pause{font-size:14px;white-space:normal;line-height:1.1;width:4.500em;text-align:left}
- dl div{grid-template-columns:minmax(0,1fr);gap:0}
+ .ligne li a::before{width:12px;height:12px;border-width:3px}.ligne ol::before,.ligne ol::after{top:17px} dl div{grid-template-columns:minmax(0,1fr);gap:0}
 }
 @media(max-width:380px){header nav{font-size:15px}header .nom{font-size:21px}}
 @media(max-height:560px) and (min-aspect-ratio:1/1){.fiche{padding:14px 18px;gap:6px;font-size:15px;line-height:1.35}.fiche h2{font-size:34px}.accueil h1{font-size:64px}.train .accueil{padding-top:3vh}.train .arret{width:46vw}.train .accueil{width:80vw}.fiche .tech{display:none}}
