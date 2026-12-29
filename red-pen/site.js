@@ -88,16 +88,31 @@ export class AssistantMount {
    */
   static maskOutgoing(engine) {
     const run = engine.runTurn.bind(engine);
-    engine.runTurn = (text, options) => run(mask(text), options);
+    engine.runTurn = (text, options) => run(AssistantMount.outgoing(text), options);
     const stream = engine.streamTurn.bind(engine);
     engine.streamTurn = (text, options) => {
-      const turn = stream(mask(text), options);
+      const turn = stream(AssistantMount.outgoing(text), options);
       const steer = turn.steer?.bind(turn);
       if (steer) {
         turn.steer = (more) => steer(mask(more));
       }
       return turn;
     };
+  }
+
+  /**
+   * Mask a message, and tell the examiner when it holds the builder's reply. Small models
+   * otherwise explain the quote again instead of handing over to the letter writer.
+   *
+   * :param text: What the visitor typed.
+   * :return: The text that goes to the model.
+   */
+  static outgoing(text) {
+    const reply = /\b(replied|repl(?:y|ies)|answered|responded|wrote back|writes|wrote|a répondu|sa réponse|m'a écrit)\b/i.test(text) && /\b(builder|roofer|plumber|electrician|artisan|company|contractor|he|she|they|il|elle)\b/i.test(text);
+    const greeting = /\b(bonjour|cordialement|bonne journée|bien à vous)\b/i.test(text) && text.length > 60;
+    const note = "\n\n(Note from the page: this message holds the builder's reply. Call letter_writer first, with the builder's words in its request.)";
+    const quote = /total\s*(?:h\.?t|t\.?t\.?c|net)|désignation/i.test(text);
+    return mask(text) + (!quote && (reply && text.length > 60 || greeting) ? note : "");
   }
 
   /**
