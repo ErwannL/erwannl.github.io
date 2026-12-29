@@ -74,7 +74,8 @@ export class Page {
   getOpenQuestions() {
     if (!this.state.report) return {ok: false, reason: "Open a quote first."};
     const all = openQuestions(this.state.report), {answered} = this.state;
-    const show = (e) => ({id: e.key, kind: VERDICT[e.level], note: e.note, french: e.question, english: e.questionEn});
+    // "120 × €24.50 = €2,940" alone was read the wrong way round by a small model.
+    const show = (e) => ({id: e.key, kind: VERDICT[e.level], note: /_sum$/.test(e.id) && e.level === "wrong" ? `Correct: ${e.note}. ${e.why}` : e.note, french: e.question, english: e.questionEn});
     return {ok: true, version: this.version, stillOpen: all.filter((e) => !answered.has(e.key)).map(show), answeredByTheBuilder: all.filter((e) => answered.has(e.key)).map((e) => ({id: e.key, note: e.note}))};
   }
 
