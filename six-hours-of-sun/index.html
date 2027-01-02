@@ -22,6 +22,7 @@ a{color:#f4c854}a.get{display:inline-block;margin-top:32px;padding:15px 26px;bor
 a:focus-visible{outline:3px solid #f6f1e2;outline-offset:4px}
 .shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:56px}img,video{width:100%;height:auto;display:block;border-radius:12px}video{margin-top:56px}
 ol{padding-left:22px}li{margin-top:10px}code{font-family:ui-monospace,Consolas,monospace;font-size:15px;overflow-wrap:anywhere;color:#dfe9c9}
+blockquote{margin:48px 0 0;padding-left:22px;border-left:4px solid #f4c854;max-width:58ch;font-size:20px}
 small{display:block;margin-top:14px;color:#b9c6b6;font-size:15px}
 </style>
 </head>
@@ -33,6 +34,7 @@ small{display:block;margin-top:14px;color:#b9c6b6;font-size:15px}
 <small>Free, no account, no network. <a href="https://youtu.be/nPFW9W4g1JI">Watch the video</a>.</small>
 <video src="step-in.mp4" poster="step-in.jpg" width="720" height="540" autoplay muted loop playsinline controls aria-label="The model on the table grows until the player stands in the garden at sunset"></video>
 <small>Stepping in, filmed in the PICO emulator.</small>
+<blockquote>“Picking things up by hand, both direct interactions and far-interactions, work great. […] this is a beautiful game. The 3d is gorgeous. The cat and the butterflies look great.”<small>James Ashley, who makes Small Expedition and Fun Fun Ouija for the same contest, after trying the game at our request</small></blockquote>
 <div class="shots">
 <img src="toulon.jpg" width="1200" height="800" loading="lazy" alt="Sunset in the garden in Toulon at full size: ripe tomatoes under a tree, the house and the shed behind">
 <img src="rays.jpg" width="1200" height="800" loading="lazy" alt="Signs show who takes the sun from the tomatoes: the house from 7:15 to 16:05, the shed from 16:05 to sunset">
@@ -45,7 +47,7 @@ small{display:block;margin-top:14px;color:#b9c6b6;font-size:15px}
 <li>Run <code>adb install -r six-hours-of-sun.apk</code></li>
 <li>Open Six Hours of Sun from the app library, or run <code>adb shell am start -n com.erwannl.sixhours/.LaunchActivity</code></li>
 </ol>
-<p>Tested in the PICO emulator 6.3.0, not yet on a headset. In the emulator, the controller is more precise than the simulated hand.</p>
+<p>Tested in the PICO emulator 6.3.0, and we have not tested it on a headset ourselves yet. In the emulator, the controller is more precise than the simulated hand.</p>
 <h2>Play</h2>
 <ol>
 <li>Point at the sun, hold the trigger and follow the dotted path. Or press Play the day.</li>
